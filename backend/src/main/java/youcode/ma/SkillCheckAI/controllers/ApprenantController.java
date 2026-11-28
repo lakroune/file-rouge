@@ -1,24 +1,124 @@
 package youcode.ma.SkillCheckAI.controllers;
 
-import java.util.List;
-
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import youcode.ma.SkillCheckAI.dto.requests.ApprenantRequest;
 import youcode.ma.SkillCheckAI.dto.responses.ApprenantResponse;
-import youcode.ma.SkillCheckAI.mappers.ApprenantMapper;
+import youcode.ma.SkillCheckAI.dto.responses.PromotionResponse;
+import youcode.ma.SkillCheckAI.enums.Niveau;
 import youcode.ma.SkillCheckAI.services.ApprenantService;
 
+import java.util.Map;
+
 @RestController
-@RequestMapping("/api/apprenants")
+@RequestMapping("/api/v1")
 @Tag(name = "Apprenants", description = "Gestion des apprenants")
 @RequiredArgsConstructor
 public class ApprenantController {
 
     private final ApprenantService apprenantService;
- 
+
+    @PostMapping("/apprenants")
+    @Operation(summary = "Créer un apprenant")
+    public void create(@Valid @RequestBody ApprenantRequest request) {
+    }
+
+    @GetMapping("/apprenants")
+    @Operation(summary = "Lister les apprenants avec pagination")
+    public Page<ApprenantResponse> findAll(
+            @RequestParam(required = false) String search,
+            @RequestParam(required = false) Niveau niveau,
+            @RequestParam(required = false) Long promotionId,
+            Pageable pageable
+    ) {
+        return null;
+    }
+
+    @GetMapping("/apprenants/{id}")
+    @Operation(summary = "Consulter un apprenant")
+    public ApprenantResponse findById(@PathVariable Long id) {
+        return null;
+    }
+
+    @PutMapping("/apprenants/{id}")
+    @Operation(summary = "Modifier un apprenant")
+    public void update(
+            @PathVariable Long id,
+            @Valid @RequestBody ApprenantRequest request
+    ) {
+    }
+
+    @PatchMapping("/apprenants/{id}")
+    @Operation(summary = "Modifier partiellement un apprenant")
+    public void partialUpdate(
+            @PathVariable Long id,
+            @RequestBody ApprenantRequest request
+    ) {
+    }
+
+    @DeleteMapping("/apprenants/{id}")
+    @Operation(summary = "Supprimer un apprenant")
+    public void delete(@PathVariable Long id) {
+    }
+
+    @GetMapping("/apprenants/{id}/promotion")
+    @Operation(summary = "Consulter la promotion de l'apprenant")
+    public PromotionResponse findPromotion(@PathVariable Long id) {
+        return null;
+    }
+
+    @PatchMapping("/apprenants/{id}/promotion/{promotionId}")
+    @Operation(summary = "Transférer vers une autre promotion")
+    public void transferPromotion(
+            @PathVariable Long id,
+            @PathVariable Long promotionId
+    ) {
+    }
+
+    @PatchMapping("/apprenants/{id}/niveau")
+    @Operation(summary = "Modifier le niveau de l'apprenant")
+    public void updateLevel(
+            @PathVariable Long id,
+            @RequestParam Niveau niveau
+    ) {
+    }
+
+    @GetMapping("/apprenants/{id}/dashboard")
+    @Operation(summary = "Consulter le tableau de bord")
+    public Map<String, Object> dashboard(@PathVariable Long id) {
+        return null;
+    }
+
+    @GetMapping("/apprenants/{id}/statistiques")
+    @Operation(summary = "Consulter les statistiques personnelles")
+    public Map<String, Object> statistics(@PathVariable Long id) {
+        return null;
+    }
+
+    @GetMapping("/apprenants/{id}/progression")
+    @Operation(summary = "Consulter la progression globale")
+    public Map<String, Object> progression(@PathVariable Long id) {
+        return null;
+    }
+
+    @GetMapping("/apprenants/{id}/historique")
+    @Operation(summary = "Consulter l'historique des activités")
+    public Map<String, Object> history(@PathVariable Long id) {
+        return null;
+    }
 
 }
