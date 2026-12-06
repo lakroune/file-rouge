@@ -1,0 +1,36 @@
+package youcode.ma.SkillCheckAI.services.impls;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+import youcode.ma.SkillCheckAI.dto.requests.LoginRequest;
+import youcode.ma.SkillCheckAI.dto.responses.UtilisateurResponse;
+import youcode.ma.SkillCheckAI.entities.Utilisateur;
+import youcode.ma.SkillCheckAI.mappers.UtilisateurMapper;
+import youcode.ma.SkillCheckAI.repositories.UtilisateurRepository;
+import youcode.ma.SkillCheckAI.services.AuthService;
+
+@Service
+@RequiredArgsConstructor
+public class AuthServiceImpl implements AuthService {
+
+    private final AuthenticationManager authenticationManager;
+    private final UtilisateurRepository utilisateurRepository;
+
+    @Override
+    public UtilisateurResponse login(LoginRequest request) {
+        Authentication authentication = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
+        );
+
+        Utilisateur utilisateur = utilisateurRepository.findByEmail(authentication.getName())
+                .orElseThrow(() -> new UsernameNotFoundException(
+                        "Utilisateur introuvable avec l'adresse e-mail : " + authentication.getName()
+                ));
+
+        return UtilisateurMapper.toResponse(utilisateur);
+    }
+}

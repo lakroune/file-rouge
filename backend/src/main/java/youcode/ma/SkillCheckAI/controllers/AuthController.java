@@ -2,24 +2,32 @@ package youcode.ma.SkillCheckAI.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import youcode.ma.SkillCheckAI.dto.requests.LoginRequest;
+import youcode.ma.SkillCheckAI.dto.responses.UtilisateurResponse;
+import youcode.ma.SkillCheckAI.services.AuthService;
 
 import java.util.Map;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/v1/auth")
 @Tag(name = "Authentification", description = "Authentification et gestion des tokens")
 public class AuthController {
 
+    private final AuthService authService;
+
     @PostMapping("/login")
     @Operation(summary = "Authentifier un utilisateur et générer un token JWT")
-    public Map<String, Object> login(@RequestBody Map<String, String> credentials) {
-        return null;
+    public UtilisateurResponse login(@Valid @RequestBody LoginRequest request) {
+        return authService.login(request);
     }
 
     @PostMapping("/logout")
