@@ -4,11 +4,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import youcode.ma.SkillCheckAI.dto.requests.LoginRequest;
+import youcode.ma.SkillCheckAI.dto.requests.RefreshTokenRequest;
 import youcode.ma.SkillCheckAI.dto.responses.LoginResponse;
 import youcode.ma.SkillCheckAI.dto.responses.LogoutResponse;
+import youcode.ma.SkillCheckAI.dto.responses.RefreshTokenResponse;
 import youcode.ma.SkillCheckAI.dto.responses.UtilisateurResponse;
 import youcode.ma.SkillCheckAI.entities.Utilisateur;
 import youcode.ma.SkillCheckAI.mappers.UtilisateurMapper;
@@ -16,6 +19,8 @@ import youcode.ma.SkillCheckAI.repositories.UtilisateurRepository;
 import youcode.ma.SkillCheckAI.services.AuthService;
 import youcode.ma.SkillCheckAI.security.JwtService;
 import youcode.ma.SkillCheckAI.exceptions.BadRequestException;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -37,7 +42,36 @@ public class AuthServiceImpl implements AuthService {
                 ));
 
         UtilisateurResponse utilisateurResponse = UtilisateurMapper.toResponse(utilisateur);
-        return new LoginResponse(utilisateurResponse, jwtService.generateToken(authentication));
+        return new LoginResponse(
+                utilisateurResponse,
+                jwtService.generateToken(authentication),
+                jwtService.generateRefreshToken(authentication)
+        );
+    }
+
+    @Override
+    public RefreshTokenResponse refreshToken(RefreshTokenRequest request) {
+        try {
+            var jwt = jwtService.decode(request.getRefreshToken());
+            if (!"refresh".equals(jwt.getClaimAsString("type"))) {
+                throw new BadRequestException("Invalid refresh token");
+            }
+
+            List<String> roles = jwt.getClaimAsStringList("roles");
+            Authentication authentication = new UsernamePasswordAuthenticationToken(
+                    jwt.getSubject(),
+                    null,
+                    roles == null
+                            ? List.of()
+                            : roles.stream().map(SimpleGrantedAuthority::new).toList()
+            );
+
+            return new RefreshTokenResponse(jwtService.generateToken(authentication));
+        } catch (BadRequestException exception) {
+            throw exception;
+        } catch (RuntimeException exception) {
+            throw new BadRequestException("Invalid or expired refresh token");
+        }
     }
 
     @Override
