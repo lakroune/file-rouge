@@ -3,10 +3,12 @@ package youcode.ma.SkillCheckAI.services;
 import youcode.ma.SkillCheckAI.dto.requests.LoginRequest;
 import youcode.ma.SkillCheckAI.dto.requests.ForgotPasswordRequest;
 import youcode.ma.SkillCheckAI.dto.requests.RefreshTokenRequest;
+import youcode.ma.SkillCheckAI.dto.requests.ResetPasswordRequest;
 import youcode.ma.SkillCheckAI.dto.responses.LoginResponse;
 import youcode.ma.SkillCheckAI.dto.responses.ForgotPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.LogoutResponse;
 import youcode.ma.SkillCheckAI.dto.responses.RefreshTokenResponse;
+import youcode.ma.SkillCheckAI.dto.responses.ResetPasswordResponse;
 
 public interface AuthService {
 
@@ -15,6 +17,8 @@ public interface AuthService {
     ForgotPasswordResponse forgotPassword(ForgotPasswordRequest request);
 
     RefreshTokenResponse refreshToken(RefreshTokenRequest request);
+
+    ResetPasswordResponse resetPassword(ResetPasswordRequest request);
 
     LogoutResponse logout(String authorization);
 }
