@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import youcode.ma.SkillCheckAI.dto.requests.LoginRequest;
 import youcode.ma.SkillCheckAI.dto.responses.LoginResponse;
+import youcode.ma.SkillCheckAI.dto.responses.LogoutResponse;
 import youcode.ma.SkillCheckAI.services.AuthService;
 
 import java.util.Map;
@@ -32,7 +33,10 @@ public class AuthController {
 
     @PostMapping("/logout")
     @Operation(summary = "Déconnecter un utilisateur et révoquer son refresh token")
-    public void logout(@RequestBody Map<String, String> request) {
+    public LogoutResponse logout(
+            @RequestHeader(value = "Authorization", required = false) String authorization
+    ) {
+        return authService.logout(authorization);
     }
 
     @PostMapping("/refresh-token")
