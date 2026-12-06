@@ -13,10 +13,12 @@ import org.springframework.web.bind.annotation.RestController;
 import youcode.ma.SkillCheckAI.dto.requests.LoginRequest;
 import youcode.ma.SkillCheckAI.dto.requests.ForgotPasswordRequest;
 import youcode.ma.SkillCheckAI.dto.requests.RefreshTokenRequest;
+import youcode.ma.SkillCheckAI.dto.requests.ResetPasswordRequest;
 import youcode.ma.SkillCheckAI.dto.responses.ForgotPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.LoginResponse;
 import youcode.ma.SkillCheckAI.dto.responses.LogoutResponse;
 import youcode.ma.SkillCheckAI.dto.responses.RefreshTokenResponse;
+import youcode.ma.SkillCheckAI.dto.responses.ResetPasswordResponse;
 import youcode.ma.SkillCheckAI.services.AuthService;
 
 import java.util.Map;
@@ -59,7 +61,10 @@ public class AuthController {
 
     @PostMapping("/reset-password")
     @Operation(summary = "Réinitialiser le mot de passe")
-    public void resetPassword(@RequestBody Map<String, String> request) {
+    public ResetPasswordResponse resetPassword(
+            @Valid @RequestBody ResetPasswordRequest request
+    ) {
+        return authService.resetPassword(request);
     }
 
     @PostMapping("/verify-email")
