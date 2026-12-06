@@ -8,8 +8,10 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import youcode.ma.SkillCheckAI.dto.requests.LoginRequest;
+import youcode.ma.SkillCheckAI.dto.requests.ForgotPasswordRequest;
 import youcode.ma.SkillCheckAI.dto.requests.RefreshTokenRequest;
 import youcode.ma.SkillCheckAI.dto.responses.LoginResponse;
+import youcode.ma.SkillCheckAI.dto.responses.ForgotPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.LogoutResponse;
 import youcode.ma.SkillCheckAI.dto.responses.RefreshTokenResponse;
 import youcode.ma.SkillCheckAI.dto.responses.UtilisateurResponse;
@@ -46,6 +48,15 @@ public class AuthServiceImpl implements AuthService {
                 utilisateurResponse,
                 jwtService.generateToken(authentication),
                 jwtService.generateRefreshToken(authentication)
+        );
+    }
+
+    @Override
+    public ForgotPasswordResponse forgotPassword(ForgotPasswordRequest request) {
+        utilisateurRepository.findByEmail(request.getEmail());
+
+        return new ForgotPasswordResponse(
+                "Si cette adresse existe, un lien de réinitialisation sera envoyé"
         );
     }
 
