@@ -1,9 +1,9 @@
 package youcode.ma.SkillCheckAI.services;
 
 import youcode.ma.SkillCheckAI.dto.requests.LoginRequest;
-import youcode.ma.SkillCheckAI.dto.responses.UtilisateurResponse;
+import youcode.ma.SkillCheckAI.dto.responses.LoginResponse;
 
 public interface AuthService {
 
-    UtilisateurResponse login(LoginRequest request);
+    LoginResponse login(LoginRequest request);
 }
