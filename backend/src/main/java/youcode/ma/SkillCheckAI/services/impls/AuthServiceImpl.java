@@ -8,12 +8,14 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import youcode.ma.SkillCheckAI.dto.requests.LoginRequest;
 import youcode.ma.SkillCheckAI.dto.responses.LoginResponse;
+import youcode.ma.SkillCheckAI.dto.responses.LogoutResponse;
 import youcode.ma.SkillCheckAI.dto.responses.UtilisateurResponse;
 import youcode.ma.SkillCheckAI.entities.Utilisateur;
 import youcode.ma.SkillCheckAI.mappers.UtilisateurMapper;
 import youcode.ma.SkillCheckAI.repositories.UtilisateurRepository;
 import youcode.ma.SkillCheckAI.services.AuthService;
 import youcode.ma.SkillCheckAI.security.JwtService;
+import youcode.ma.SkillCheckAI.exceptions.BadRequestException;
 
 @Service
 @RequiredArgsConstructor
@@ -36,5 +38,14 @@ public class AuthServiceImpl implements AuthService {
 
         UtilisateurResponse utilisateurResponse = UtilisateurMapper.toResponse(utilisateur);
         return new LoginResponse(utilisateurResponse, jwtService.generateToken(authentication));
+    }
+
+    @Override
+    public LogoutResponse logout(String authorization) {
+        if (authorization == null || !authorization.startsWith("Bearer ")) {
+            throw new BadRequestException("Authorization Bearer token is required");
+        }
+
+        return new LogoutResponse("Déconnexion réussie");
     }
 }
