@@ -11,8 +11,10 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import youcode.ma.SkillCheckAI.dto.requests.LoginRequest;
+import youcode.ma.SkillCheckAI.dto.requests.RefreshTokenRequest;
 import youcode.ma.SkillCheckAI.dto.responses.LoginResponse;
 import youcode.ma.SkillCheckAI.dto.responses.LogoutResponse;
+import youcode.ma.SkillCheckAI.dto.responses.RefreshTokenResponse;
 import youcode.ma.SkillCheckAI.services.AuthService;
 
 import java.util.Map;
@@ -41,8 +43,8 @@ public class AuthController {
 
     @PostMapping("/refresh-token")
     @Operation(summary = "Renouveler l'access token")
-    public Map<String, Object> refreshToken(@RequestBody Map<String, String> request) {
-        return null;
+    public RefreshTokenResponse refreshToken(@Valid @RequestBody RefreshTokenRequest request) {
+        return authService.refreshToken(request);
     }
 
     @PostMapping("/forgot-password")
