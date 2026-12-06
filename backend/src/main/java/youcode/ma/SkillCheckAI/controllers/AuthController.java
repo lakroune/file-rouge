@@ -14,11 +14,13 @@ import youcode.ma.SkillCheckAI.dto.requests.LoginRequest;
 import youcode.ma.SkillCheckAI.dto.requests.ForgotPasswordRequest;
 import youcode.ma.SkillCheckAI.dto.requests.RefreshTokenRequest;
 import youcode.ma.SkillCheckAI.dto.requests.ResetPasswordRequest;
+import youcode.ma.SkillCheckAI.dto.requests.VerifyEmailRequest;
 import youcode.ma.SkillCheckAI.dto.responses.ForgotPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.LoginResponse;
 import youcode.ma.SkillCheckAI.dto.responses.LogoutResponse;
 import youcode.ma.SkillCheckAI.dto.responses.RefreshTokenResponse;
 import youcode.ma.SkillCheckAI.dto.responses.ResetPasswordResponse;
+import youcode.ma.SkillCheckAI.dto.responses.VerifyEmailResponse;
 import youcode.ma.SkillCheckAI.services.AuthService;
 
 import java.util.Map;
@@ -69,7 +71,10 @@ public class AuthController {
 
     @PostMapping("/verify-email")
     @Operation(summary = "Vérifier l'adresse e-mail")
-    public void verifyEmail(@RequestBody Map<String, String> request) {
+    public VerifyEmailResponse verifyEmail(
+            @Valid @RequestBody VerifyEmailRequest request
+    ) {
+        return authService.verifyEmail(request);
     }
 
     @PostMapping("/resend-verification")
