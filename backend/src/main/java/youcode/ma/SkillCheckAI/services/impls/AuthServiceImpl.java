@@ -21,6 +21,7 @@ import youcode.ma.SkillCheckAI.dto.responses.RefreshTokenResponse;
 import youcode.ma.SkillCheckAI.dto.responses.ResetPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.VerifyEmailResponse;
 import youcode.ma.SkillCheckAI.dto.responses.ResendVerificationResponse;
+import youcode.ma.SkillCheckAI.dto.responses.ValidateTokenResponse;
 import youcode.ma.SkillCheckAI.dto.responses.UtilisateurResponse;
 import youcode.ma.SkillCheckAI.entities.Utilisateur;
 import youcode.ma.SkillCheckAI.mappers.UtilisateurMapper;
@@ -126,6 +127,31 @@ public class AuthServiceImpl implements AuthService {
         return new ResendVerificationResponse(
                 "Si cette adresse existe, un nouveau lien de vérification sera envoyé"
         );
+    }
+
+    @Override
+    public ValidateTokenResponse validateToken(String authorization) {
+        if (authorization == null || !authorization.startsWith("Bearer ")) {
+            throw new BadRequestException("Authorization Bearer token is required");
+        }
+
+        try {
+            var jwt = jwtService.decode(authorization.substring(7));
+            if (!"access".equals(jwt.getClaimAsString("type"))) {
+                throw new BadRequestException("Only access tokens can be validated");
+            }
+
+            return new ValidateTokenResponse(
+                    true,
+                    jwt.getSubject(),
+                    jwt.getExpiresAt(),
+                    "Token is valid"
+            );
+        } catch (BadRequestException exception) {
+            throw exception;
+        } catch (RuntimeException exception) {
+            throw new BadRequestException("Invalid or expired token");
+        }
     }
 
     @Override
