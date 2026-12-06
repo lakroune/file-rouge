@@ -13,4 +13,5 @@ public class LoginResponse {
 
     private UtilisateurResponse utilisateur;
     private String accessToken;
+    private String refreshToken;
 }
