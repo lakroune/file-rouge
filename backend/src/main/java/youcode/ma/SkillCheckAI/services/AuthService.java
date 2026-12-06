@@ -13,6 +13,7 @@ import youcode.ma.SkillCheckAI.dto.responses.RefreshTokenResponse;
 import youcode.ma.SkillCheckAI.dto.responses.ResetPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.VerifyEmailResponse;
 import youcode.ma.SkillCheckAI.dto.responses.ResendVerificationResponse;
+import youcode.ma.SkillCheckAI.dto.responses.ValidateTokenResponse;
 
 public interface AuthService {
 
@@ -27,6 +28,8 @@ public interface AuthService {
     VerifyEmailResponse verifyEmail(VerifyEmailRequest request);
 
     ResendVerificationResponse resendVerification(ResendVerificationRequest request);
+
+    ValidateTokenResponse validateToken(String authorization);
 
     LogoutResponse logout(String authorization);
 }
