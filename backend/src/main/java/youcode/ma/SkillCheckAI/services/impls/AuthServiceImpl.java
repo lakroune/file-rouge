@@ -13,12 +13,14 @@ import youcode.ma.SkillCheckAI.dto.requests.ForgotPasswordRequest;
 import youcode.ma.SkillCheckAI.dto.requests.RefreshTokenRequest;
 import youcode.ma.SkillCheckAI.dto.requests.ResetPasswordRequest;
 import youcode.ma.SkillCheckAI.dto.requests.VerifyEmailRequest;
+import youcode.ma.SkillCheckAI.dto.requests.ResendVerificationRequest;
 import youcode.ma.SkillCheckAI.dto.responses.LoginResponse;
 import youcode.ma.SkillCheckAI.dto.responses.ForgotPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.LogoutResponse;
 import youcode.ma.SkillCheckAI.dto.responses.RefreshTokenResponse;
 import youcode.ma.SkillCheckAI.dto.responses.ResetPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.VerifyEmailResponse;
+import youcode.ma.SkillCheckAI.dto.responses.ResendVerificationResponse;
 import youcode.ma.SkillCheckAI.dto.responses.UtilisateurResponse;
 import youcode.ma.SkillCheckAI.entities.Utilisateur;
 import youcode.ma.SkillCheckAI.mappers.UtilisateurMapper;
@@ -115,6 +117,15 @@ public class AuthServiceImpl implements AuthService {
         utilisateurRepository.save(utilisateur);
 
         return new VerifyEmailResponse("Adresse e-mail vérifiée avec succès");
+    }
+
+    @Override
+    public ResendVerificationResponse resendVerification(ResendVerificationRequest request) {
+        utilisateurRepository.findByEmail(request.getEmail());
+
+        return new ResendVerificationResponse(
+                "Si cette adresse existe, un nouveau lien de vérification sera envoyé"
+        );
     }
 
     @Override
