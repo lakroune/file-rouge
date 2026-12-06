@@ -8,6 +8,8 @@ import youcode.ma.SkillCheckAI.dto.responses.AdminResponse;
 import youcode.ma.SkillCheckAI.entities.Admin;
 import youcode.ma.SkillCheckAI.mappers.AdminMapper;
 import youcode.ma.SkillCheckAI.repositories.AdminRepository;
+import youcode.ma.SkillCheckAI.repositories.UtilisateurRepository;
+import youcode.ma.SkillCheckAI.exceptions.ConflictException;
 import youcode.ma.SkillCheckAI.services.AdminService;
 
 @Service
@@ -15,10 +17,15 @@ import youcode.ma.SkillCheckAI.services.AdminService;
 public class AdminServiceImpl implements AdminService {
 
     private final AdminRepository adminRepository;
+    private final UtilisateurRepository utilisateurRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Override
     public AdminResponse create(AdminRequest request) {
+        if (utilisateurRepository.findByEmail(request.getEmail()).isPresent()) {
+            throw new ConflictException("Un utilisateur existe déjà avec cette adresse e-mail");
+        }
+
         Admin admin = AdminMapper.toEntity(request);
         admin.setPassword(passwordEncoder.encode(request.getPassword()));
         Admin savedAdmin = adminRepository.save(admin);
