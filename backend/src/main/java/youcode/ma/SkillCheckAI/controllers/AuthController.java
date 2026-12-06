@@ -15,12 +15,14 @@ import youcode.ma.SkillCheckAI.dto.requests.ForgotPasswordRequest;
 import youcode.ma.SkillCheckAI.dto.requests.RefreshTokenRequest;
 import youcode.ma.SkillCheckAI.dto.requests.ResetPasswordRequest;
 import youcode.ma.SkillCheckAI.dto.requests.VerifyEmailRequest;
+import youcode.ma.SkillCheckAI.dto.requests.ResendVerificationRequest;
 import youcode.ma.SkillCheckAI.dto.responses.ForgotPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.LoginResponse;
 import youcode.ma.SkillCheckAI.dto.responses.LogoutResponse;
 import youcode.ma.SkillCheckAI.dto.responses.RefreshTokenResponse;
 import youcode.ma.SkillCheckAI.dto.responses.ResetPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.VerifyEmailResponse;
+import youcode.ma.SkillCheckAI.dto.responses.ResendVerificationResponse;
 import youcode.ma.SkillCheckAI.services.AuthService;
 
 import java.util.Map;
@@ -79,7 +81,10 @@ public class AuthController {
 
     @PostMapping("/resend-verification")
     @Operation(summary = "Renvoyer le lien de vérification")
-    public void resendVerification(@RequestBody Map<String, String> request) {
+    public ResendVerificationResponse resendVerification(
+            @Valid @RequestBody ResendVerificationRequest request
+    ) {
+        return authService.resendVerification(request);
     }
 
     @GetMapping("/validate-token")
