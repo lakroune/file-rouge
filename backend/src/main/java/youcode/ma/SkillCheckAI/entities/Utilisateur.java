@@ -44,6 +44,11 @@ public abstract class Utilisateur {
     @Setter
     protected String password;
 
+    @Column(nullable = false)
+    @Getter
+    @Setter
+    protected boolean emailVerified = false;
+
     @Column(nullable = false, updatable = false)
     protected LocalDateTime dateCreation;
 
