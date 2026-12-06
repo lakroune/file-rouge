@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import youcode.ma.SkillCheckAI.dto.requests.LoginRequest;
-import youcode.ma.SkillCheckAI.dto.responses.UtilisateurResponse;
+import youcode.ma.SkillCheckAI.dto.responses.LoginResponse;
 import youcode.ma.SkillCheckAI.services.AuthService;
 
 import java.util.Map;
@@ -26,7 +26,7 @@ public class AuthController {
 
     @PostMapping("/login")
     @Operation(summary = "Authentifier un utilisateur et générer un token JWT")
-    public UtilisateurResponse login(@Valid @RequestBody LoginRequest request) {
+    public LoginResponse login(@Valid @RequestBody LoginRequest request) {
         return authService.login(request);
     }
 
