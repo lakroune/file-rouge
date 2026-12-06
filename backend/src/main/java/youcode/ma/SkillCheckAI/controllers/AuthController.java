@@ -23,6 +23,7 @@ import youcode.ma.SkillCheckAI.dto.responses.RefreshTokenResponse;
 import youcode.ma.SkillCheckAI.dto.responses.ResetPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.VerifyEmailResponse;
 import youcode.ma.SkillCheckAI.dto.responses.ResendVerificationResponse;
+import youcode.ma.SkillCheckAI.dto.responses.ValidateTokenResponse;
 import youcode.ma.SkillCheckAI.services.AuthService;
 
 import java.util.Map;
@@ -89,9 +90,9 @@ public class AuthController {
 
     @GetMapping("/validate-token")
     @Operation(summary = "Vérifier la validité du token JWT")
-    public Map<String, Object> validateToken(
+    public ValidateTokenResponse validateToken(
             @RequestHeader("Authorization") String authorization
     ) {
-        return null;
+        return authService.validateToken(authorization);
     }
 }
