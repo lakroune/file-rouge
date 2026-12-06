@@ -3,6 +3,7 @@ package youcode.ma.SkillCheckAI.services.impls;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -10,10 +11,12 @@ import org.springframework.stereotype.Service;
 import youcode.ma.SkillCheckAI.dto.requests.LoginRequest;
 import youcode.ma.SkillCheckAI.dto.requests.ForgotPasswordRequest;
 import youcode.ma.SkillCheckAI.dto.requests.RefreshTokenRequest;
+import youcode.ma.SkillCheckAI.dto.requests.ResetPasswordRequest;
 import youcode.ma.SkillCheckAI.dto.responses.LoginResponse;
 import youcode.ma.SkillCheckAI.dto.responses.ForgotPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.LogoutResponse;
 import youcode.ma.SkillCheckAI.dto.responses.RefreshTokenResponse;
+import youcode.ma.SkillCheckAI.dto.responses.ResetPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.UtilisateurResponse;
 import youcode.ma.SkillCheckAI.entities.Utilisateur;
 import youcode.ma.SkillCheckAI.mappers.UtilisateurMapper;
@@ -31,6 +34,7 @@ public class AuthServiceImpl implements AuthService {
     private final AuthenticationManager authenticationManager;
     private final UtilisateurRepository utilisateurRepository;
     private final JwtService jwtService;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public LoginResponse login(LoginRequest request) {
@@ -83,6 +87,21 @@ public class AuthServiceImpl implements AuthService {
         } catch (RuntimeException exception) {
             throw new BadRequestException("Invalid or expired refresh token");
         }
+    }
+
+    @Override
+    public ResetPasswordResponse resetPassword(ResetPasswordRequest request) {
+        if (!request.getNewPassword().equals(request.getConfirmPassword())) {
+            throw new BadRequestException("Passwords do not match");
+        }
+
+        Utilisateur utilisateur = utilisateurRepository.findByEmail(request.getEmail())
+                .orElseThrow(() -> new BadRequestException("Invalid password reset request"));
+
+        utilisateur.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        utilisateurRepository.save(utilisateur);
+
+        return new ResetPasswordResponse("Mot de passe réinitialisé avec succès");
     }
 
     @Override
