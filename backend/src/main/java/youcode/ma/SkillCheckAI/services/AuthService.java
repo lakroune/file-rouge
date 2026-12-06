@@ -5,12 +5,14 @@ import youcode.ma.SkillCheckAI.dto.requests.ForgotPasswordRequest;
 import youcode.ma.SkillCheckAI.dto.requests.RefreshTokenRequest;
 import youcode.ma.SkillCheckAI.dto.requests.ResetPasswordRequest;
 import youcode.ma.SkillCheckAI.dto.requests.VerifyEmailRequest;
+import youcode.ma.SkillCheckAI.dto.requests.ResendVerificationRequest;
 import youcode.ma.SkillCheckAI.dto.responses.LoginResponse;
 import youcode.ma.SkillCheckAI.dto.responses.ForgotPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.LogoutResponse;
 import youcode.ma.SkillCheckAI.dto.responses.RefreshTokenResponse;
 import youcode.ma.SkillCheckAI.dto.responses.ResetPasswordResponse;
 import youcode.ma.SkillCheckAI.dto.responses.VerifyEmailResponse;
+import youcode.ma.SkillCheckAI.dto.responses.ResendVerificationResponse;
 
 public interface AuthService {
 
@@ -23,6 +25,8 @@ public interface AuthService {
     ResetPasswordResponse resetPassword(ResetPasswordRequest request);
 
     VerifyEmailResponse verifyEmail(VerifyEmailRequest request);
+
+    ResendVerificationResponse resendVerification(ResendVerificationRequest request);
 
     LogoutResponse logout(String authorization);
 }
