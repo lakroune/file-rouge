@@ -1,0 +1,7 @@
+$kind: http-request
+url: "http://localhost:8080/api/v1/apprenants/1/promotion/2"
+method: PATCH
+headers:
+  - key: Authorization
+    value: "Bearer {{accessToken}}"
+order: 8000
