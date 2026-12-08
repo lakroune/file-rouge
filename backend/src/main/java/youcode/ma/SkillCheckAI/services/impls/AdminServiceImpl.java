@@ -108,6 +108,16 @@ public class AdminServiceImpl implements AdminService {
         return AdminMapper.toResponse(adminRepository.save(admin));
     }
 
+    @Override
+    public void delete(Long id) {
+        Admin admin = adminRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Administrateur introuvable avec l'identifiant : " + id
+                ));
+
+        adminRepository.delete(admin);
+    }
+
     private boolean hasText(String value) {
         return value != null && !value.isBlank();
     }
