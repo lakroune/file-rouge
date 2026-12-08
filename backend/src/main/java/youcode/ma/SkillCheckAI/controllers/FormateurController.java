@@ -74,8 +74,8 @@ public class FormateurController {
 
     @DeleteMapping("/formateurs/{id}")
     @Operation(summary = "Supprimer un formateur")
-    public void delete(@PathVariable Long id) {
-        formateurService.delete(id);
+    public FormateurResponse delete(@PathVariable Long id) {
+        return formateurService.delete(id);
     }
 
     @GetMapping("/formateurs/{id}/promotions")
