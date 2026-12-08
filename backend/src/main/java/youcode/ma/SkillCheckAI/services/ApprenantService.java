@@ -11,4 +11,6 @@ public interface ApprenantService {
     ApprenantResponse create(ApprenantRequest request);
 
     Page<ApprenantResponse> findAll(String search, Niveau niveau, Long promotionId, Pageable pageable);
+
+    ApprenantResponse findById(Long id);
 }
