@@ -51,7 +51,7 @@ public class FormateurController {
     @GetMapping("/formateurs/{id}")
     @Operation(summary = "Consulter un formateur")
     public FormateurResponse findById(@PathVariable Long id) {
-        return null;
+        return formateurService.findById(id);
     }
 
     @PutMapping("/formateurs/{id}")
