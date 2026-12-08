@@ -10,4 +10,6 @@ public interface FormateurService {
     FormateurResponse create(FormateurRequest request);
 
     Page<FormateurResponse> findAll(String search, String specialite, Pageable pageable);
+
+    FormateurResponse findById(Long id);
 }
