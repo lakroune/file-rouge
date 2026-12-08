@@ -14,4 +14,6 @@ public interface FormateurService {
     FormateurResponse findById(Long id);
 
     FormateurResponse update(Long id, FormateurRequest request);
+
+    FormateurResponse partialUpdate(Long id, FormateurRequest request);
 }
