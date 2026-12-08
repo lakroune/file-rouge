@@ -16,4 +16,6 @@ public interface AdminService {
     AdminResponse update(Long id, AdminRequest request);
 
     AdminResponse partialUpdate(Long id, AdminRequest request);
+
+    void delete(Long id);
 }
