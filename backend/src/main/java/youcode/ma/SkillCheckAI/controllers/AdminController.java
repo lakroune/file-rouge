@@ -53,10 +53,11 @@ public class AdminController {
 
     @PutMapping("/admins/{id}")
     @Operation(summary = "Modifier un administrateur")
-    public void update(
+    public AdminResponse update(
             @PathVariable Long id,
             @Valid @RequestBody AdminRequest request
     ) {
+        return adminService.update(id, request);
     }
 
     @PatchMapping("/admins/{id}")
