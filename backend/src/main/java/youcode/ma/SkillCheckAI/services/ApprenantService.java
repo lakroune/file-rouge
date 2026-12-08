@@ -30,4 +30,6 @@ public interface ApprenantService {
     ApprenantResponse updateLevel(Long id, Niveau niveau);
 
     Map<String, Object> dashboard(Long id);
+
+    Map<String, Object> statistics(Long id);
 }
