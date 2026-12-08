@@ -124,13 +124,15 @@ public class FormateurServiceImpl implements FormateurService {
     }
 
     @Override
-    public void delete(Long id) {
+    public FormateurResponse delete(Long id) {
         Formateur formateur = formateurRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Formateur introuvable avec l'identifiant : " + id
                 ));
 
+        FormateurResponse response = FormateurMapper.toResponse(formateur);
         formateurRepository.delete(formateur);
+        return response;
     }
 
     private boolean hasText(String value) {
