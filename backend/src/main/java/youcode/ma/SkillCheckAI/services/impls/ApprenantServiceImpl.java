@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import youcode.ma.SkillCheckAI.dto.requests.ApprenantRequest;
 import youcode.ma.SkillCheckAI.dto.responses.ApprenantResponse;
 import youcode.ma.SkillCheckAI.entities.Apprenant;
@@ -87,5 +88,95 @@ public class ApprenantServiceImpl implements ApprenantService {
                 ));
 
         return ApprenantMapper.toResponse(apprenant);
+    }
+
+    @Override
+    @Transactional
+    public ApprenantResponse update(Long id, ApprenantRequest request) {
+        Apprenant apprenant = apprenantRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Apprenant introuvable avec l'identifiant : " + id
+                ));
+
+        utilisateurRepository.findByEmail(request.getEmail())
+                .filter(utilisateur -> !utilisateur.getId().equals(id))
+                .ifPresent(utilisateur -> {
+                    throw new ConflictException("Un utilisateur existe déjà avec cette adresse e-mail");
+                });
+
+        Promotion anciennePromotion = apprenant.getPromotion();
+        Promotion nouvellePromotion = promotionRepository.findById(request.getPromotionId())
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Promotion introuvable avec l'identifiant : " + request.getPromotionId()
+                ));
+
+        apprenant.setNom(request.getNom());
+        apprenant.setPrenom(request.getPrenom());
+        apprenant.setEmail(request.getEmail());
+        apprenant.setPassword(passwordEncoder.encode(request.getPassword()));
+        apprenant.setMatricule(request.getMatricule());
+        apprenant.setDateInscription(request.getDateInscription());
+        apprenant.setNiveau(request.getNiveau());
+
+        if (anciennePromotion != nouvellePromotion) {
+            anciennePromotion.getApprenants().removeIf(existing -> existing.getId().equals(id));
+            nouvellePromotion.getApprenants().add(apprenant);
+            apprenant.setPromotion(nouvellePromotion);
+        }
+
+        return ApprenantMapper.toResponse(apprenantRepository.save(apprenant));
+    }
+
+    @Override
+    @Transactional
+    public ApprenantResponse partialUpdate(Long id, ApprenantRequest request) {
+        Apprenant apprenant = apprenantRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Apprenant introuvable avec l'identifiant : " + id
+                ));
+
+        if (hasText(request.getEmail()) && !request.getEmail().equalsIgnoreCase(apprenant.getEmail())) {
+            utilisateurRepository.findByEmail(request.getEmail())
+                    .ifPresent(utilisateur -> {
+                        throw new ConflictException("Un utilisateur existe déjà avec cette adresse e-mail");
+                    });
+            apprenant.setEmail(request.getEmail());
+        }
+
+        if (hasText(request.getNom())) {
+            apprenant.setNom(request.getNom());
+        }
+        if (hasText(request.getPrenom())) {
+            apprenant.setPrenom(request.getPrenom());
+        }
+        if (hasText(request.getPassword())) {
+            apprenant.setPassword(passwordEncoder.encode(request.getPassword()));
+        }
+        if (hasText(request.getMatricule())) {
+            apprenant.setMatricule(request.getMatricule());
+        }
+        if (request.getDateInscription() != null) {
+            apprenant.setDateInscription(request.getDateInscription());
+        }
+        if (request.getNiveau() != null) {
+            apprenant.setNiveau(request.getNiveau());
+        }
+        if (request.getPromotionId() != null
+                && !request.getPromotionId().equals(apprenant.getPromotion().getId())) {
+            Promotion anciennePromotion = apprenant.getPromotion();
+            Promotion nouvellePromotion = promotionRepository.findById(request.getPromotionId())
+                    .orElseThrow(() -> new ResourceNotFoundException(
+                            "Promotion introuvable avec l'identifiant : " + request.getPromotionId()
+                    ));
+            anciennePromotion.getApprenants().removeIf(existing -> existing.getId().equals(id));
+            nouvellePromotion.getApprenants().add(apprenant);
+            apprenant.setPromotion(nouvellePromotion);
+        }
+
+        return ApprenantMapper.toResponse(apprenantRepository.save(apprenant));
+    }
+
+    private boolean hasText(String value) {
+        return value != null && !value.isBlank();
     }
 }
