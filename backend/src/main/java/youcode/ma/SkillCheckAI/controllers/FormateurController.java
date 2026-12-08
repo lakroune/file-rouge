@@ -117,6 +117,6 @@ public class FormateurController {
     @GetMapping("/formateurs/{id}/statistiques")
     @Operation(summary = "Consulter les statistiques du formateur")
     public Map<String, Object> statistics(@PathVariable Long id) {
-        return null;
+        return formateurService.statistics(id);
     }
 }
