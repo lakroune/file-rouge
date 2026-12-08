@@ -212,6 +212,31 @@ public class ApprenantServiceImpl implements ApprenantService {
         return PromotionMapper.toResponse(apprenant.getPromotion());
     }
 
+    @Override
+    @Transactional
+    public ApprenantResponse transferPromotion(Long id, Long promotionId) {
+        Apprenant apprenant = apprenantRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Apprenant introuvable avec l'identifiant : " + id
+                ));
+        Promotion nouvellePromotion = promotionRepository.findById(promotionId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Promotion introuvable avec l'identifiant : " + promotionId
+                ));
+
+        Promotion anciennePromotion = apprenant.getPromotion();
+        if (anciennePromotion == null || !anciennePromotion.getId().equals(promotionId)) {
+            if (anciennePromotion != null) {
+                anciennePromotion.getApprenants()
+                        .removeIf(existing -> existing.getId().equals(id));
+            }
+            nouvellePromotion.getApprenants().add(apprenant);
+            apprenant.setPromotion(nouvellePromotion);
+        }
+
+        return ApprenantMapper.toResponse(apprenantRepository.save(apprenant));
+    }
+
     private boolean hasText(String value) {
         return value != null && !value.isBlank();
     }
