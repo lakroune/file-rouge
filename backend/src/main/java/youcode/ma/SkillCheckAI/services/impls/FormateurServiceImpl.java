@@ -248,6 +248,30 @@ public class FormateurServiceImpl implements FormateurService {
         return dashboard;
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public Map<String, Object> statistics(Long id) {
+        Formateur formateur = formateurRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Formateur introuvable avec l'identifiant : " + id
+                ));
+
+        long totalApprenants = formateur.getPromotions().stream()
+                .flatMap(promotion -> promotion.getApprenants().stream())
+                .map(apprenant -> apprenant.getId())
+                .distinct()
+                .count();
+
+        Map<String, Object> statistics = new LinkedHashMap<>();
+        statistics.put("formateurId", formateur.getId());
+        statistics.put("specialite", formateur.getSpecialite());
+        statistics.put("nombreProjets", formateur.getProjets().size());
+        statistics.put("nombrePromotions", formateur.getPromotions().size());
+        statistics.put("nombreApprenants", totalApprenants);
+        statistics.put("nombreEvaluations", formateur.getEvaluations().size());
+        return statistics;
+    }
+
     private boolean hasText(String value) {
         return value != null && !value.isBlank();
     }
