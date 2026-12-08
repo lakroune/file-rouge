@@ -17,4 +17,6 @@ public interface ApprenantService {
     ApprenantResponse update(Long id, ApprenantRequest request);
 
     ApprenantResponse partialUpdate(Long id, ApprenantRequest request);
+
+    ApprenantResponse delete(Long id);
 }
