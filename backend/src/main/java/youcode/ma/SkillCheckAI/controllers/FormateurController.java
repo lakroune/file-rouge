@@ -111,7 +111,7 @@ public class FormateurController {
     @GetMapping("/formateurs/{id}/dashboard")
     @Operation(summary = "Consulter le tableau de bord")
     public Map<String, Object> dashboard(@PathVariable Long id) {
-        return null;
+        return formateurService.dashboard(id);
     }
 
     @GetMapping("/formateurs/{id}/statistiques")
