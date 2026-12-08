@@ -2,6 +2,8 @@ package youcode.ma.SkillCheckAI.services;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
+import java.util.Map;
 import youcode.ma.SkillCheckAI.dto.requests.ApprenantRequest;
 import youcode.ma.SkillCheckAI.dto.responses.ApprenantResponse;
 import youcode.ma.SkillCheckAI.dto.responses.PromotionResponse;
@@ -26,4 +28,6 @@ public interface ApprenantService {
     ApprenantResponse transferPromotion(Long id, Long promotionId);
 
     ApprenantResponse updateLevel(Long id, Niveau niveau);
+
+    Map<String, Object> dashboard(Long id);
 }
