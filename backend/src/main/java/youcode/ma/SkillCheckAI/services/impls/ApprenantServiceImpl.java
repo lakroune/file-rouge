@@ -23,6 +23,9 @@ import youcode.ma.SkillCheckAI.repositories.UtilisateurRepository;
 import youcode.ma.SkillCheckAI.enums.Niveau;
 import youcode.ma.SkillCheckAI.services.ApprenantService;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 @Service
 @RequiredArgsConstructor
 public class ApprenantServiceImpl implements ApprenantService {
@@ -251,6 +254,28 @@ public class ApprenantServiceImpl implements ApprenantService {
 
         apprenant.setNiveau(niveau);
         return ApprenantMapper.toResponse(apprenantRepository.save(apprenant));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Map<String, Object> dashboard(Long id) {
+        Apprenant apprenant = apprenantRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Apprenant introuvable avec l'identifiant : " + id
+                ));
+
+        Map<String, Object> dashboard = new LinkedHashMap<>();
+        dashboard.put("apprenantId", apprenant.getId());
+        dashboard.put("nomComplet", apprenant.getPrenom() + " " + apprenant.getNom());
+        dashboard.put("niveau", apprenant.getNiveau());
+        dashboard.put("promotionId", apprenant.getPromotion() == null
+                ? null
+                : apprenant.getPromotion().getId());
+        dashboard.put("totalProjets", apprenant.getPromotion() == null
+                ? 0
+                : apprenant.getPromotion().getProjets().size());
+        dashboard.put("totalLivrables", apprenant.getLivrables().size());
+        return dashboard;
     }
 
     private boolean hasText(String value) {
