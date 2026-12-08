@@ -87,10 +87,11 @@ public class ApprenantController {
 
     @PatchMapping("/apprenants/{id}/promotion/{promotionId}")
     @Operation(summary = "Transférer vers une autre promotion")
-    public void transferPromotion(
+    public ApprenantResponse transferPromotion(
             @PathVariable Long id,
             @PathVariable Long promotionId
     ) {
+        return apprenantService.transferPromotion(id, promotionId);
     }
 
     @PatchMapping("/apprenants/{id}/niveau")
