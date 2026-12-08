@@ -33,4 +33,6 @@ public interface FormateurService {
     List<ApprenantResponse> findApprenants(Long id);
 
     Map<String, Object> dashboard(Long id);
+
+    Map<String, Object> statistics(Long id);
 }
