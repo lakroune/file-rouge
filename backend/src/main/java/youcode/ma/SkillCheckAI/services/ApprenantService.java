@@ -22,4 +22,6 @@ public interface ApprenantService {
     ApprenantResponse delete(Long id);
 
     PromotionResponse findPromotion(Long id);
+
+    ApprenantResponse transferPromotion(Long id, Long promotionId);
 }
