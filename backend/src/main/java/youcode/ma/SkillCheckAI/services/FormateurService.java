@@ -12,4 +12,6 @@ public interface FormateurService {
     Page<FormateurResponse> findAll(String search, String specialite, Pageable pageable);
 
     FormateurResponse findById(Long id);
+
+    FormateurResponse update(Long id, FormateurRequest request);
 }
