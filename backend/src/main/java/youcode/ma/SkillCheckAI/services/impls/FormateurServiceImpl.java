@@ -91,4 +91,39 @@ public class FormateurServiceImpl implements FormateurService {
 
         return FormateurMapper.toResponse(formateurRepository.save(formateur));
     }
+
+    @Override
+    public FormateurResponse partialUpdate(Long id, FormateurRequest request) {
+        Formateur formateur = formateurRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Formateur introuvable avec l'identifiant : " + id
+                ));
+
+        if (hasText(request.getEmail()) && !request.getEmail().equalsIgnoreCase(formateur.getEmail())) {
+            utilisateurRepository.findByEmail(request.getEmail())
+                    .ifPresent(utilisateur -> {
+                        throw new ConflictException("Un utilisateur existe déjà avec cette adresse e-mail");
+                    });
+            formateur.setEmail(request.getEmail());
+        }
+
+        if (hasText(request.getNom())) {
+            formateur.setNom(request.getNom());
+        }
+        if (hasText(request.getPrenom())) {
+            formateur.setPrenom(request.getPrenom());
+        }
+        if (hasText(request.getPassword())) {
+            formateur.setPassword(passwordEncoder.encode(request.getPassword()));
+        }
+        if (hasText(request.getSpecialite())) {
+            formateur.setSpecialite(request.getSpecialite());
+        }
+
+        return FormateurMapper.toResponse(formateurRepository.save(formateur));
+    }
+
+    private boolean hasText(String value) {
+        return value != null && !value.isBlank();
+    }
 }
