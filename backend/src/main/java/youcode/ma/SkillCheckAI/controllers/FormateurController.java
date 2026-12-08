@@ -86,10 +86,11 @@ public class FormateurController {
 
     @PostMapping("/formateurs/{id}/promotions/{promotionId}")
     @Operation(summary = "Affecter une promotion au formateur")
-    public void addPromotion(
+    public FormateurResponse addPromotion(
             @PathVariable Long id,
             @PathVariable Long promotionId
     ) {
+        return formateurService.addPromotion(id, promotionId);
     }
 
     @DeleteMapping("/formateurs/{id}/promotions/{promotionId}")
