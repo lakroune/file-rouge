@@ -96,10 +96,11 @@ public class ApprenantController {
 
     @PatchMapping("/apprenants/{id}/niveau")
     @Operation(summary = "Modifier le niveau de l'apprenant")
-    public void updateLevel(
+    public ApprenantResponse updateLevel(
             @PathVariable Long id,
             @RequestParam Niveau niveau
     ) {
+        return apprenantService.updateLevel(id, niveau);
     }
 
     @GetMapping("/apprenants/{id}/dashboard")
