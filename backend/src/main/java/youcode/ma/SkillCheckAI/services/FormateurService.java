@@ -17,5 +17,5 @@ public interface FormateurService {
 
     FormateurResponse partialUpdate(Long id, FormateurRequest request);
 
-    void delete(Long id);
+    FormateurResponse delete(Long id);
 }
