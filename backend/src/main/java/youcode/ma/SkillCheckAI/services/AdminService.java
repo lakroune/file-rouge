@@ -14,4 +14,6 @@ public interface AdminService {
     AdminResponse findById(Long id);
 
     AdminResponse update(Long id, AdminRequest request);
+
+    AdminResponse partialUpdate(Long id, AdminRequest request);
 }
