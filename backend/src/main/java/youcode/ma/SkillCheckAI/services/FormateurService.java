@@ -23,4 +23,6 @@ public interface FormateurService {
     FormateurResponse delete(Long id);
 
     List<PromotionResponse> findPromotions(Long id);
+
+    FormateurResponse addPromotion(Long id, Long promotionId);
 }
