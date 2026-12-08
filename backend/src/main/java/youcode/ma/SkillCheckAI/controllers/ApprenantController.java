@@ -112,7 +112,7 @@ public class ApprenantController {
     @GetMapping("/apprenants/{id}/statistiques")
     @Operation(summary = "Consulter les statistiques personnelles")
     public Map<String, Object> statistics(@PathVariable Long id) {
-        return null;
+        return apprenantService.statistics(id);
     }
 
     @GetMapping("/apprenants/{id}/progression")
