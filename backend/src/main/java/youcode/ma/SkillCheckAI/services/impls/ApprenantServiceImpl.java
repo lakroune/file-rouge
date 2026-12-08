@@ -176,6 +176,23 @@ public class ApprenantServiceImpl implements ApprenantService {
         return ApprenantMapper.toResponse(apprenantRepository.save(apprenant));
     }
 
+    @Override
+    @Transactional
+    public ApprenantResponse delete(Long id) {
+        Apprenant apprenant = apprenantRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Apprenant introuvable avec l'identifiant : " + id
+                ));
+
+        ApprenantResponse response = ApprenantMapper.toResponse(apprenant);
+        if (apprenant.getPromotion() != null) {
+            apprenant.getPromotion().getApprenants()
+                    .removeIf(existing -> existing.getId().equals(id));
+        }
+        apprenantRepository.delete(apprenant);
+        return response;
+    }
+
     private boolean hasText(String value) {
         return value != null && !value.isBlank();
     }
