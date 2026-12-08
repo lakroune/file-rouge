@@ -4,6 +4,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import youcode.ma.SkillCheckAI.dto.requests.FormateurRequest;
 import youcode.ma.SkillCheckAI.dto.responses.FormateurResponse;
+import youcode.ma.SkillCheckAI.dto.responses.PromotionResponse;
+
+import java.util.List;
 
 public interface FormateurService {
 
@@ -18,4 +21,6 @@ public interface FormateurService {
     FormateurResponse partialUpdate(Long id, FormateurRequest request);
 
     FormateurResponse delete(Long id);
+
+    List<PromotionResponse> findPromotions(Long id);
 }
