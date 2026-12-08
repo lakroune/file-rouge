@@ -3,6 +3,7 @@ package youcode.ma.SkillCheckAI.services;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import youcode.ma.SkillCheckAI.dto.requests.FormateurRequest;
+import youcode.ma.SkillCheckAI.dto.responses.ApprenantResponse;
 import youcode.ma.SkillCheckAI.dto.responses.FormateurResponse;
 import youcode.ma.SkillCheckAI.dto.responses.PromotionResponse;
 
@@ -25,4 +26,8 @@ public interface FormateurService {
     List<PromotionResponse> findPromotions(Long id);
 
     FormateurResponse addPromotion(Long id, Long promotionId);
+
+    FormateurResponse removePromotion(Long id, Long promotionId);
+
+    List<ApprenantResponse> findApprenants(Long id);
 }
