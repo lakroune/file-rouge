@@ -10,4 +10,6 @@ public interface AdminService {
     AdminResponse create(AdminRequest request);
 
     Page<AdminResponse> findAll(String search, Pageable pageable);
+
+    AdminResponse findById(Long id);
 }

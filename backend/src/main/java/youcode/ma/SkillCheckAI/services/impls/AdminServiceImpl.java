@@ -12,6 +12,7 @@ import youcode.ma.SkillCheckAI.mappers.AdminMapper;
 import youcode.ma.SkillCheckAI.repositories.AdminRepository;
 import youcode.ma.SkillCheckAI.repositories.UtilisateurRepository;
 import youcode.ma.SkillCheckAI.exceptions.ConflictException;
+import youcode.ma.SkillCheckAI.exceptions.ResourceNotFoundException;
 import youcode.ma.SkillCheckAI.services.AdminService;
 
 @Service
@@ -46,5 +47,15 @@ public class AdminServiceImpl implements AdminService {
                         keyword, keyword, keyword, pageable
                 )
                 .map(AdminMapper::toResponse);
+    }
+
+    @Override
+    public AdminResponse findById(Long id) {
+        Admin admin = adminRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Administrateur introuvable avec l'identifiant : " + id
+                ));
+
+        return AdminMapper.toResponse(admin);
     }
 }

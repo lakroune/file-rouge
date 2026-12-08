@@ -48,7 +48,7 @@ public class AdminController {
     @GetMapping("/admins/{id}")
     @Operation(summary = "Consulter un administrateur")
     public AdminResponse findById(@PathVariable Long id) {
-        return null;
+        return adminService.findById(id);
     }
 
     @PutMapping("/admins/{id}")
