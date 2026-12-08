@@ -9,11 +9,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import youcode.ma.SkillCheckAI.dto.requests.ApprenantRequest;
 import youcode.ma.SkillCheckAI.dto.responses.ApprenantResponse;
+import youcode.ma.SkillCheckAI.dto.responses.PromotionResponse;
 import youcode.ma.SkillCheckAI.entities.Apprenant;
 import youcode.ma.SkillCheckAI.entities.Promotion;
 import youcode.ma.SkillCheckAI.exceptions.ConflictException;
 import youcode.ma.SkillCheckAI.exceptions.ResourceNotFoundException;
 import youcode.ma.SkillCheckAI.mappers.ApprenantMapper;
+import youcode.ma.SkillCheckAI.mappers.PromotionMapper;
 import youcode.ma.SkillCheckAI.repositories.ApprenantRepository;
 import youcode.ma.SkillCheckAI.repositories.PromotionRepository;
 import youcode.ma.SkillCheckAI.repositories.UtilisateurRepository;
@@ -191,6 +193,23 @@ public class ApprenantServiceImpl implements ApprenantService {
         }
         apprenantRepository.delete(apprenant);
         return response;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public PromotionResponse findPromotion(Long id) {
+        Apprenant apprenant = apprenantRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Apprenant introuvable avec l'identifiant : " + id
+                ));
+
+        if (apprenant.getPromotion() == null) {
+            throw new ResourceNotFoundException(
+                    "Aucune promotion n'est associée à l'apprenant avec l'identifiant : " + id
+            );
+        }
+
+        return PromotionMapper.toResponse(apprenant.getPromotion());
     }
 
     private boolean hasText(String value) {
