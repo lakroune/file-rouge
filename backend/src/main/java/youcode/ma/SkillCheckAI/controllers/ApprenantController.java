@@ -82,7 +82,7 @@ public class ApprenantController {
     @GetMapping("/apprenants/{id}/promotion")
     @Operation(summary = "Consulter la promotion de l'apprenant")
     public PromotionResponse findPromotion(@PathVariable Long id) {
-        return null;
+        return apprenantService.findPromotion(id);
     }
 
     @PatchMapping("/apprenants/{id}/promotion/{promotionId}")
