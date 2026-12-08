@@ -56,10 +56,11 @@ public class FormateurController {
 
     @PutMapping("/formateurs/{id}")
     @Operation(summary = "Modifier un formateur")
-    public void update(
+    public FormateurResponse update(
             @PathVariable Long id,
             @Valid @RequestBody FormateurRequest request
     ) {
+        return formateurService.update(id, request);
     }
 
     @PatchMapping("/formateurs/{id}")
