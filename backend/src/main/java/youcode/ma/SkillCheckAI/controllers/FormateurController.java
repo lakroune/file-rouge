@@ -65,10 +65,11 @@ public class FormateurController {
 
     @PatchMapping("/formateurs/{id}")
     @Operation(summary = "Modifier partiellement un formateur")
-    public void partialUpdate(
+    public FormateurResponse partialUpdate(
             @PathVariable Long id,
             @RequestBody FormateurRequest request
     ) {
+        return formateurService.partialUpdate(id, request);
     }
 
     @DeleteMapping("/formateurs/{id}")
