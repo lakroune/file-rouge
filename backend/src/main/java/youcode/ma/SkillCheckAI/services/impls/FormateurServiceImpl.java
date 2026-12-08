@@ -69,4 +69,26 @@ public class FormateurServiceImpl implements FormateurService {
 
         return FormateurMapper.toResponse(formateur);
     }
+
+    @Override
+    public FormateurResponse update(Long id, FormateurRequest request) {
+        Formateur formateur = formateurRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Formateur introuvable avec l'identifiant : " + id
+                ));
+
+        utilisateurRepository.findByEmail(request.getEmail())
+                .filter(utilisateur -> !utilisateur.getId().equals(id))
+                .ifPresent(utilisateur -> {
+                    throw new ConflictException("Un utilisateur existe déjà avec cette adresse e-mail");
+                });
+
+        formateur.setNom(request.getNom());
+        formateur.setPrenom(request.getPrenom());
+        formateur.setEmail(request.getEmail());
+        formateur.setPassword(passwordEncoder.encode(request.getPassword()));
+        formateur.setSpecialite(request.getSpecialite());
+
+        return FormateurMapper.toResponse(formateurRepository.save(formateur));
+    }
 }
