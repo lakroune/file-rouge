@@ -12,4 +12,6 @@ public interface AdminService {
     Page<AdminResponse> findAll(String search, Pageable pageable);
 
     AdminResponse findById(Long id);
+
+    AdminResponse update(Long id, AdminRequest request);
 }
