@@ -57,18 +57,20 @@ public class ApprenantController {
 
     @PutMapping("/apprenants/{id}")
     @Operation(summary = "Modifier un apprenant")
-    public void update(
+    public ApprenantResponse update(
             @PathVariable Long id,
             @Valid @RequestBody ApprenantRequest request
     ) {
+        return apprenantService.update(id, request);
     }
 
     @PatchMapping("/apprenants/{id}")
     @Operation(summary = "Modifier partiellement un apprenant")
-    public void partialUpdate(
+    public ApprenantResponse partialUpdate(
             @PathVariable Long id,
             @RequestBody ApprenantRequest request
     ) {
+        return apprenantService.partialUpdate(id, request);
     }
 
     @DeleteMapping("/apprenants/{id}")
