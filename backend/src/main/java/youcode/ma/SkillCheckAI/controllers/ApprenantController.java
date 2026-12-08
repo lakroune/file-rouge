@@ -75,7 +75,8 @@ public class ApprenantController {
 
     @DeleteMapping("/apprenants/{id}")
     @Operation(summary = "Supprimer un apprenant")
-    public void delete(@PathVariable Long id) {
+    public ApprenantResponse delete(@PathVariable Long id) {
+        return apprenantService.delete(id);
     }
 
     @GetMapping("/apprenants/{id}/promotion")
