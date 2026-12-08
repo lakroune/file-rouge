@@ -79,4 +79,36 @@ public class AdminServiceImpl implements AdminService {
 
         return AdminMapper.toResponse(adminRepository.save(admin));
     }
+
+    @Override
+    public AdminResponse partialUpdate(Long id, AdminRequest request) {
+        Admin admin = adminRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Administrateur introuvable avec l'identifiant : " + id
+                ));
+
+        if (hasText(request.getEmail()) && !request.getEmail().equalsIgnoreCase(admin.getEmail())) {
+            utilisateurRepository.findByEmail(request.getEmail())
+                    .ifPresent(utilisateur -> {
+                        throw new ConflictException("Un utilisateur existe déjà avec cette adresse e-mail");
+                    });
+            admin.setEmail(request.getEmail());
+        }
+
+        if (hasText(request.getNom())) {
+            admin.setNom(request.getNom());
+        }
+        if (hasText(request.getPrenom())) {
+            admin.setPrenom(request.getPrenom());
+        }
+        if (hasText(request.getPassword())) {
+            admin.setPassword(passwordEncoder.encode(request.getPassword()));
+        }
+
+        return AdminMapper.toResponse(adminRepository.save(admin));
+    }
+
+    private boolean hasText(String value) {
+        return value != null && !value.isBlank();
+    }
 }
