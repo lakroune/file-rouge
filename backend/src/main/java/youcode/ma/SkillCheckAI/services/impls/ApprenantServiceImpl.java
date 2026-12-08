@@ -78,4 +78,14 @@ public class ApprenantServiceImpl implements ApprenantService {
 
         return apprenantRepository.findAll(specification, pageable).map(ApprenantMapper::toResponse);
     }
+
+    @Override
+    public ApprenantResponse findById(Long id) {
+        Apprenant apprenant = apprenantRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Apprenant introuvable avec l'identifiant : " + id
+                ));
+
+        return ApprenantMapper.toResponse(apprenant);
+    }
 }
