@@ -8,6 +8,7 @@ import youcode.ma.SkillCheckAI.dto.responses.FormateurResponse;
 import youcode.ma.SkillCheckAI.dto.responses.PromotionResponse;
 
 import java.util.List;
+import java.util.Map;
 
 public interface FormateurService {
 
@@ -30,4 +31,6 @@ public interface FormateurService {
     FormateurResponse removePromotion(Long id, Long promotionId);
 
     List<ApprenantResponse> findApprenants(Long id);
+
+    Map<String, Object> dashboard(Long id);
 }
