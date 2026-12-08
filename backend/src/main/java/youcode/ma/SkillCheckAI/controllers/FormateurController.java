@@ -81,7 +81,7 @@ public class FormateurController {
     @GetMapping("/formateurs/{id}/promotions")
     @Operation(summary = "Lister les promotions du formateur")
     public List<PromotionResponse> findPromotions(@PathVariable Long id) {
-        return null;
+        return formateurService.findPromotions(id);
     }
 
     @PostMapping("/formateurs/{id}/promotions/{promotionId}")
