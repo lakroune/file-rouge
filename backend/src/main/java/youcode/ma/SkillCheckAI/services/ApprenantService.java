@@ -4,6 +4,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import youcode.ma.SkillCheckAI.dto.requests.ApprenantRequest;
 import youcode.ma.SkillCheckAI.dto.responses.ApprenantResponse;
+import youcode.ma.SkillCheckAI.dto.responses.PromotionResponse;
 import youcode.ma.SkillCheckAI.enums.Niveau;
 
 public interface ApprenantService {
@@ -19,4 +20,6 @@ public interface ApprenantService {
     ApprenantResponse partialUpdate(Long id, ApprenantRequest request);
 
     ApprenantResponse delete(Long id);
+
+    PromotionResponse findPromotion(Long id);
 }
