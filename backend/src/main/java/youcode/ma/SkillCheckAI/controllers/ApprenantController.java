@@ -106,7 +106,7 @@ public class ApprenantController {
     @GetMapping("/apprenants/{id}/dashboard")
     @Operation(summary = "Consulter le tableau de bord")
     public Map<String, Object> dashboard(@PathVariable Long id) {
-        return null;
+        return apprenantService.dashboard(id);
     }
 
     @GetMapping("/apprenants/{id}/statistiques")
