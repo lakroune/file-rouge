@@ -278,6 +278,27 @@ public class ApprenantServiceImpl implements ApprenantService {
         return dashboard;
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public Map<String, Object> statistics(Long id) {
+        Apprenant apprenant = apprenantRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Apprenant introuvable avec l'identifiant : " + id
+                ));
+
+        Map<String, Object> statistics = new LinkedHashMap<>();
+        statistics.put("apprenantId", apprenant.getId());
+        statistics.put("niveau", apprenant.getNiveau());
+        statistics.put("promotionId", apprenant.getPromotion() == null
+                ? null
+                : apprenant.getPromotion().getId());
+        statistics.put("nombreProjets", apprenant.getPromotion() == null
+                ? 0
+                : apprenant.getPromotion().getProjets().size());
+        statistics.put("nombreLivrables", apprenant.getLivrables().size());
+        return statistics;
+    }
+
     private boolean hasText(String value) {
         return value != null && !value.isBlank();
     }
