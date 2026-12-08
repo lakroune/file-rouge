@@ -25,6 +25,7 @@ import youcode.ma.SkillCheckAI.services.FormateurService;
 
 import java.util.List;
 import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -221,6 +222,30 @@ public class FormateurServiceImpl implements FormateurService {
                 .stream()
                 .map(ApprenantMapper::toResponse)
                 .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Map<String, Object> dashboard(Long id) {
+        Formateur formateur = formateurRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Formateur introuvable avec l'identifiant : " + id
+                ));
+
+        long totalApprenants = formateur.getPromotions().stream()
+                .flatMap(promotion -> promotion.getApprenants().stream())
+                .map(apprenant -> apprenant.getId())
+                .distinct()
+                .count();
+
+        Map<String, Object> dashboard = new LinkedHashMap<>();
+        dashboard.put("formateurId", formateur.getId());
+        dashboard.put("nomComplet", formateur.getPrenom() + " " + formateur.getNom());
+        dashboard.put("totalProjets", formateur.getProjets().size());
+        dashboard.put("totalPromotions", formateur.getPromotions().size());
+        dashboard.put("totalApprenants", totalApprenants);
+        dashboard.put("totalEvaluations", formateur.getEvaluations().size());
+        return dashboard;
     }
 
     private boolean hasText(String value) {
