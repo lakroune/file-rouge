@@ -38,4 +38,7 @@ public class ApprenantRequest {
 
     @NotNull
     private Niveau niveau;
+
+    @NotNull
+    private Long promotionId;
 }
