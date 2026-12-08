@@ -1,14 +1,14 @@
 package youcode.ma.SkillCheckAI.services;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import youcode.ma.SkillCheckAI.dto.requests.ApprenantRequest;
 import youcode.ma.SkillCheckAI.dto.responses.ApprenantResponse;
-import youcode.ma.SkillCheckAI.entities.Apprenant;
+import youcode.ma.SkillCheckAI.enums.Niveau;
 
 public interface ApprenantService {
 
     ApprenantResponse create(ApprenantRequest request);
 
-    List<Apprenant> findAll();
+    Page<ApprenantResponse> findAll(String search, Niveau niveau, Long promotionId, Pageable pageable);
 }
