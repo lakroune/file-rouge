@@ -10,16 +10,29 @@ import youcode.ma.SkillCheckAI.dto.responses.AdminResponse;
 import youcode.ma.SkillCheckAI.entities.Admin;
 import youcode.ma.SkillCheckAI.mappers.AdminMapper;
 import youcode.ma.SkillCheckAI.repositories.AdminRepository;
+import youcode.ma.SkillCheckAI.repositories.AnalyseCodeRepository;
+import youcode.ma.SkillCheckAI.repositories.ApprenantRepository;
+import youcode.ma.SkillCheckAI.repositories.EvaluationRepository;
+import youcode.ma.SkillCheckAI.repositories.FormateurRepository;
+import youcode.ma.SkillCheckAI.repositories.ProjetRepository;
 import youcode.ma.SkillCheckAI.repositories.UtilisateurRepository;
 import youcode.ma.SkillCheckAI.exceptions.ConflictException;
 import youcode.ma.SkillCheckAI.exceptions.ResourceNotFoundException;
 import youcode.ma.SkillCheckAI.services.AdminService;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
 public class AdminServiceImpl implements AdminService {
 
     private final AdminRepository adminRepository;
+    private final AnalyseCodeRepository analyseCodeRepository;
+    private final ApprenantRepository apprenantRepository;
+    private final EvaluationRepository evaluationRepository;
+    private final FormateurRepository formateurRepository;
+    private final ProjetRepository projetRepository;
     private final UtilisateurRepository utilisateurRepository;
     private final PasswordEncoder passwordEncoder;
 
@@ -116,6 +129,19 @@ public class AdminServiceImpl implements AdminService {
                 ));
 
         adminRepository.delete(admin);
+    }
+
+    @Override
+    public Map<String, Object> dashboard() {
+        Map<String, Object> dashboard = new LinkedHashMap<>();
+        dashboard.put("totalUtilisateurs", utilisateurRepository.count());
+        dashboard.put("totalAdministrateurs", adminRepository.count());
+        dashboard.put("totalApprenants", apprenantRepository.count());
+        dashboard.put("totalFormateurs", formateurRepository.count());
+        dashboard.put("totalProjets", projetRepository.count());
+        dashboard.put("totalEvaluations", evaluationRepository.count());
+        dashboard.put("totalAnalyses", analyseCodeRepository.count());
+        return dashboard;
     }
 
     private boolean hasText(String value) {
