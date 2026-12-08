@@ -95,16 +95,17 @@ public class FormateurController {
 
     @DeleteMapping("/formateurs/{id}/promotions/{promotionId}")
     @Operation(summary = "Retirer une promotion")
-    public void removePromotion(
+    public FormateurResponse removePromotion(
             @PathVariable Long id,
             @PathVariable Long promotionId
     ) {
+        return formateurService.removePromotion(id, promotionId);
     }
 
     @GetMapping("/formateurs/{id}/apprenants")
     @Operation(summary = "Lister les apprenants encadrés")
     public List<ApprenantResponse> findApprenants(@PathVariable Long id) {
-        return null;
+        return formateurService.findApprenants(id);
     }
 
     @GetMapping("/formateurs/{id}/dashboard")
