@@ -62,10 +62,11 @@ public class AdminController {
 
     @PatchMapping("/admins/{id}")
     @Operation(summary = "Modifier partiellement un administrateur")
-    public void partialUpdate(
+    public AdminResponse partialUpdate(
             @PathVariable Long id,
             @RequestBody AdminRequest request
     ) {
+        return adminService.partialUpdate(id, request);
     }
 
     @DeleteMapping("/admins/{id}")
