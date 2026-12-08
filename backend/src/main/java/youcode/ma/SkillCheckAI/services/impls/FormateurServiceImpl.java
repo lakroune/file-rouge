@@ -1,6 +1,9 @@
 package youcode.ma.SkillCheckAI.services.impls;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import youcode.ma.SkillCheckAI.dto.requests.FormateurRequest;
@@ -29,5 +32,30 @@ public class FormateurServiceImpl implements FormateurService {
         Formateur formateur = FormateurMapper.toEntity(request);
         formateur.setPassword(passwordEncoder.encode(request.getPassword()));
         return FormateurMapper.toResponse(formateurRepository.save(formateur));
+    }
+
+    @Override
+    public Page<FormateurResponse> findAll(String search, String specialite, Pageable pageable) {
+        String searchKeyword = search == null ? "" : search.trim();
+        String specialiteKeyword = specialite == null ? "" : specialite.trim();
+
+        Specification<Formateur> specification = (root, query, builder) -> builder.conjunction();
+
+        if (!searchKeyword.isBlank()) {
+            String pattern = "%" + searchKeyword.toLowerCase() + "%";
+            specification = specification.and((root, query, builder) -> builder.or(
+                    builder.like(builder.lower(root.get("nom")), pattern),
+                    builder.like(builder.lower(root.get("prenom")), pattern),
+                    builder.like(builder.lower(root.get("email")), pattern)
+            ));
+        }
+
+        if (!specialiteKeyword.isBlank()) {
+            String pattern = "%" + specialiteKeyword.toLowerCase() + "%";
+            specification = specification.and((root, query, builder) ->
+                    builder.like(builder.lower(root.get("specialite")), pattern));
+        }
+
+        return formateurRepository.findAll(specification, pageable).map(FormateurMapper::toResponse);
     }
 }
