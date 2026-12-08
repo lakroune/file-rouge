@@ -3,6 +3,7 @@ package youcode.ma.SkillCheckAI.controllers;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -26,11 +27,15 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/v1")
 @Tag(name = "Formateurs", description = "Gestion des formateurs")
+@RequiredArgsConstructor
 public class FormateurController {
+
+    private final youcode.ma.SkillCheckAI.services.FormateurService formateurService;
 
     @PostMapping("/formateurs")
     @Operation(summary = "Créer un formateur")
-    public void create(@Valid @RequestBody FormateurRequest request) {
+    public FormateurResponse create(@Valid @RequestBody FormateurRequest request) {
+        return formateurService.create(request);
     }
 
     @GetMapping("/formateurs")
