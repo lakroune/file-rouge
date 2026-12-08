@@ -11,11 +11,13 @@ import youcode.ma.SkillCheckAI.dto.requests.FormateurRequest;
 import youcode.ma.SkillCheckAI.dto.responses.FormateurResponse;
 import youcode.ma.SkillCheckAI.dto.responses.PromotionResponse;
 import youcode.ma.SkillCheckAI.entities.Formateur;
+import youcode.ma.SkillCheckAI.entities.Promotion;
 import youcode.ma.SkillCheckAI.exceptions.ConflictException;
 import youcode.ma.SkillCheckAI.exceptions.ResourceNotFoundException;
 import youcode.ma.SkillCheckAI.mappers.FormateurMapper;
 import youcode.ma.SkillCheckAI.mappers.PromotionMapper;
 import youcode.ma.SkillCheckAI.repositories.FormateurRepository;
+import youcode.ma.SkillCheckAI.repositories.PromotionRepository;
 import youcode.ma.SkillCheckAI.repositories.UtilisateurRepository;
 import youcode.ma.SkillCheckAI.services.FormateurService;
 
@@ -26,6 +28,7 @@ import java.util.List;
 public class FormateurServiceImpl implements FormateurService {
 
     private final FormateurRepository formateurRepository;
+    private final PromotionRepository promotionRepository;
     private final UtilisateurRepository utilisateurRepository;
     private final PasswordEncoder passwordEncoder;
 
@@ -151,6 +154,28 @@ public class FormateurServiceImpl implements FormateurService {
         return formateur.getPromotions().stream()
                 .map(PromotionMapper::toResponse)
                 .toList();
+    }
+
+    @Override
+    @Transactional
+    public FormateurResponse addPromotion(Long id, Long promotionId) {
+        Formateur formateur = formateurRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Formateur introuvable avec l'identifiant : " + id
+                ));
+        Promotion promotion = promotionRepository.findById(promotionId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Promotion introuvable avec l'identifiant : " + promotionId
+                ));
+
+        boolean alreadyAssigned = formateur.getPromotions().stream()
+                .anyMatch(existingPromotion -> existingPromotion.getId().equals(promotionId));
+        if (!alreadyAssigned) {
+            formateur.getPromotions().add(promotion);
+            promotion.getFormateurs().add(formateur);
+        }
+
+        return FormateurMapper.toResponse(formateurRepository.save(formateur));
     }
 
     private boolean hasText(String value) {
