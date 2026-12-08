@@ -13,6 +13,7 @@ import youcode.ma.SkillCheckAI.dto.responses.PromotionResponse;
 import youcode.ma.SkillCheckAI.entities.Apprenant;
 import youcode.ma.SkillCheckAI.entities.Promotion;
 import youcode.ma.SkillCheckAI.exceptions.ConflictException;
+import youcode.ma.SkillCheckAI.exceptions.BadRequestException;
 import youcode.ma.SkillCheckAI.exceptions.ResourceNotFoundException;
 import youcode.ma.SkillCheckAI.mappers.ApprenantMapper;
 import youcode.ma.SkillCheckAI.mappers.PromotionMapper;
@@ -234,6 +235,21 @@ public class ApprenantServiceImpl implements ApprenantService {
             apprenant.setPromotion(nouvellePromotion);
         }
 
+        return ApprenantMapper.toResponse(apprenantRepository.save(apprenant));
+    }
+
+    @Override
+    public ApprenantResponse updateLevel(Long id, Niveau niveau) {
+        Apprenant apprenant = apprenantRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Apprenant introuvable avec l'identifiant : " + id
+                ));
+
+        if (niveau == null) {
+            throw new BadRequestException("Le niveau est obligatoire");
+        }
+
+        apprenant.setNiveau(niveau);
         return ApprenantMapper.toResponse(apprenantRepository.save(apprenant));
     }
 
