@@ -2,6 +2,8 @@ package youcode.ma.SkillCheckAI.services.impls;
 
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import lombok.RequiredArgsConstructor;
 import youcode.ma.SkillCheckAI.dto.requests.AdminRequest;
 import youcode.ma.SkillCheckAI.dto.responses.AdminResponse;
@@ -30,5 +32,19 @@ public class AdminServiceImpl implements AdminService {
         admin.setPassword(passwordEncoder.encode(request.getPassword()));
         Admin savedAdmin = adminRepository.save(admin);
         return AdminMapper.toResponse(savedAdmin);
+    }
+
+    @Override
+    public Page<AdminResponse> findAll(String search, Pageable pageable) {
+        if (search == null || search.isBlank()) {
+            return adminRepository.findAll(pageable).map(AdminMapper::toResponse);
+        }
+
+        String keyword = search.trim();
+        return adminRepository
+                .findByNomContainingIgnoreCaseOrPrenomContainingIgnoreCaseOrEmailContainingIgnoreCase(
+                        keyword, keyword, keyword, pageable
+                )
+                .map(AdminMapper::toResponse);
     }
 }

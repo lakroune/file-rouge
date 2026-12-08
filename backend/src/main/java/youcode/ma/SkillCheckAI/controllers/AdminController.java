@@ -42,7 +42,7 @@ public class AdminController {
             @RequestParam(required = false) String search,
             Pageable pageable
     ) {
-        return null;
+        return adminService.findAll(search, pageable);
     }
 
     @GetMapping("/admins/{id}")
