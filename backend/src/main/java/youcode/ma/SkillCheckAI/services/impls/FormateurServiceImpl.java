@@ -10,6 +10,7 @@ import youcode.ma.SkillCheckAI.dto.requests.FormateurRequest;
 import youcode.ma.SkillCheckAI.dto.responses.FormateurResponse;
 import youcode.ma.SkillCheckAI.entities.Formateur;
 import youcode.ma.SkillCheckAI.exceptions.ConflictException;
+import youcode.ma.SkillCheckAI.exceptions.ResourceNotFoundException;
 import youcode.ma.SkillCheckAI.mappers.FormateurMapper;
 import youcode.ma.SkillCheckAI.repositories.FormateurRepository;
 import youcode.ma.SkillCheckAI.repositories.UtilisateurRepository;
@@ -57,5 +58,15 @@ public class FormateurServiceImpl implements FormateurService {
         }
 
         return formateurRepository.findAll(specification, pageable).map(FormateurMapper::toResponse);
+    }
+
+    @Override
+    public FormateurResponse findById(Long id) {
+        Formateur formateur = formateurRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Formateur introuvable avec l'identifiant : " + id
+                ));
+
+        return FormateurMapper.toResponse(formateur);
     }
 }
