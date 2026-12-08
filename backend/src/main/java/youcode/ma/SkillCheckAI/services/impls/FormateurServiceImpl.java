@@ -8,6 +8,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import youcode.ma.SkillCheckAI.dto.requests.FormateurRequest;
+import youcode.ma.SkillCheckAI.dto.responses.ApprenantResponse;
 import youcode.ma.SkillCheckAI.dto.responses.FormateurResponse;
 import youcode.ma.SkillCheckAI.dto.responses.PromotionResponse;
 import youcode.ma.SkillCheckAI.entities.Formateur;
@@ -15,6 +16,7 @@ import youcode.ma.SkillCheckAI.entities.Promotion;
 import youcode.ma.SkillCheckAI.exceptions.ConflictException;
 import youcode.ma.SkillCheckAI.exceptions.ResourceNotFoundException;
 import youcode.ma.SkillCheckAI.mappers.FormateurMapper;
+import youcode.ma.SkillCheckAI.mappers.ApprenantMapper;
 import youcode.ma.SkillCheckAI.mappers.PromotionMapper;
 import youcode.ma.SkillCheckAI.repositories.FormateurRepository;
 import youcode.ma.SkillCheckAI.repositories.PromotionRepository;
@@ -22,6 +24,9 @@ import youcode.ma.SkillCheckAI.repositories.UtilisateurRepository;
 import youcode.ma.SkillCheckAI.services.FormateurService;
 
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -176,6 +181,46 @@ public class FormateurServiceImpl implements FormateurService {
         }
 
         return FormateurMapper.toResponse(formateurRepository.save(formateur));
+    }
+
+    @Override
+    @Transactional
+    public FormateurResponse removePromotion(Long id, Long promotionId) {
+        Formateur formateur = formateurRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Formateur introuvable avec l'identifiant : " + id
+                ));
+        Promotion promotion = promotionRepository.findById(promotionId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Promotion introuvable avec l'identifiant : " + promotionId
+                ));
+
+        formateur.getPromotions().removeIf(existingPromotion -> existingPromotion.getId().equals(promotionId));
+        promotion.getFormateurs().removeIf(existingFormateur -> existingFormateur.getId().equals(id));
+
+        return FormateurMapper.toResponse(formateurRepository.save(formateur));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ApprenantResponse> findApprenants(Long id) {
+        Formateur formateur = formateurRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Formateur introuvable avec l'identifiant : " + id
+                ));
+
+        return formateur.getPromotions().stream()
+                .flatMap(promotion -> promotion.getApprenants().stream())
+                .collect(Collectors.toMap(
+                        apprenant -> apprenant.getId(),
+                        Function.identity(),
+                        (first, second) -> first,
+                        LinkedHashMap::new
+                ))
+                .values()
+                .stream()
+                .map(ApprenantMapper::toResponse)
+                .toList();
     }
 
     private boolean hasText(String value) {
