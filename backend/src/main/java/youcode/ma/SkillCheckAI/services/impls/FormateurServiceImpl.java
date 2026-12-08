@@ -1,6 +1,7 @@
 package youcode.ma.SkillCheckAI.services.impls;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -8,13 +9,17 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import youcode.ma.SkillCheckAI.dto.requests.FormateurRequest;
 import youcode.ma.SkillCheckAI.dto.responses.FormateurResponse;
+import youcode.ma.SkillCheckAI.dto.responses.PromotionResponse;
 import youcode.ma.SkillCheckAI.entities.Formateur;
 import youcode.ma.SkillCheckAI.exceptions.ConflictException;
 import youcode.ma.SkillCheckAI.exceptions.ResourceNotFoundException;
 import youcode.ma.SkillCheckAI.mappers.FormateurMapper;
+import youcode.ma.SkillCheckAI.mappers.PromotionMapper;
 import youcode.ma.SkillCheckAI.repositories.FormateurRepository;
 import youcode.ma.SkillCheckAI.repositories.UtilisateurRepository;
 import youcode.ma.SkillCheckAI.services.FormateurService;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -133,6 +138,19 @@ public class FormateurServiceImpl implements FormateurService {
         FormateurResponse response = FormateurMapper.toResponse(formateur);
         formateurRepository.delete(formateur);
         return response;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<PromotionResponse> findPromotions(Long id) {
+        Formateur formateur = formateurRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Formateur introuvable avec l'identifiant : " + id
+                ));
+
+        return formateur.getPromotions().stream()
+                .map(PromotionMapper::toResponse)
+                .toList();
     }
 
     private boolean hasText(String value) {
