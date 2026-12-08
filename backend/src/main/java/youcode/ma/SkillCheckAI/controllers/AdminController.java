@@ -78,7 +78,7 @@ public class AdminController {
     @GetMapping("/admins/dashboard")
     @Operation(summary = "Consulter le tableau de bord global")
     public Map<String, Object> dashboard() {
-        return null;
+        return adminService.dashboard();
     }
 
     @GetMapping("/admins/statistiques")
