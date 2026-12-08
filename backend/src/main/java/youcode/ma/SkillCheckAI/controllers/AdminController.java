@@ -72,6 +72,7 @@ public class AdminController {
     @DeleteMapping("/admins/{id}")
     @Operation(summary = "Supprimer un administrateur")
     public void delete(@PathVariable Long id) {
+        adminService.delete(id);
     }
 
     @GetMapping("/admins/dashboard")
