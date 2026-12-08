@@ -46,7 +46,7 @@ public class ApprenantController {
             @RequestParam(required = false) Long promotionId,
             Pageable pageable
     ) {
-        return null;
+        return apprenantService.findAll(search, niveau, promotionId, pageable);
     }
 
     @GetMapping("/apprenants/{id}")
