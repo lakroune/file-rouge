@@ -37,7 +37,7 @@ public class FormateurController {
     public FormateurResponse create(@Valid @RequestBody FormateurRequest request) {
         return formateurService.create(request);
     }
-
+ 
     @GetMapping("/formateurs")
     @Operation(summary = "Lister les formateurs avec pagination")
     public Page<FormateurResponse> findAll(
@@ -45,7 +45,7 @@ public class FormateurController {
             @RequestParam(required = false) String specialite,
             Pageable pageable
     ) {
-        return null;
+        return formateurService.findAll(search, specialite, pageable);
     }
 
     @GetMapping("/formateurs/{id}")
