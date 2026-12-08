@@ -5,6 +5,8 @@ import org.springframework.data.domain.Pageable;
 import youcode.ma.SkillCheckAI.dto.requests.AdminRequest;
 import youcode.ma.SkillCheckAI.dto.responses.AdminResponse;
 
+import java.util.Map;
+
 public interface AdminService {
 
     AdminResponse create(AdminRequest request);
@@ -18,4 +20,6 @@ public interface AdminService {
     AdminResponse partialUpdate(Long id, AdminRequest request);
 
     void delete(Long id);
+
+    Map<String, Object> dashboard();
 }
