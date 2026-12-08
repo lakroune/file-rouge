@@ -52,7 +52,7 @@ public class ApprenantController {
     @GetMapping("/apprenants/{id}")
     @Operation(summary = "Consulter un apprenant")
     public ApprenantResponse findById(@PathVariable Long id) {
-        return null;
+        return apprenantService.findById(id);
     }
 
     @PutMapping("/apprenants/{id}")
