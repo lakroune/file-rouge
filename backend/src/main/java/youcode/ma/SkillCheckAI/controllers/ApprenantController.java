@@ -34,8 +34,9 @@ public class ApprenantController {
 
     @PostMapping("/apprenants")
     @Operation(summary = "Créer un apprenant")
-    public void create(@Valid @RequestBody ApprenantRequest request) {
-    }
+    public ApprenantResponse create(@Valid @RequestBody ApprenantRequest request) {
+        return apprenantService.create(request);
+    } 
 
     @GetMapping("/apprenants")
     @Operation(summary = "Lister les apprenants avec pagination")
