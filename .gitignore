@@ -1,6 +1,8 @@
 # Maven
 target/
 
+# GitHub/Codex generated metadata
+.github/
 # IntelliJ IDEA
 .idea/
 *.iml
@@ -19,6 +21,7 @@ target/
 .DS_Store
 Thumbs.db
 
+.history/
 # Logs and temporary files
 *.log
 *.tmp
