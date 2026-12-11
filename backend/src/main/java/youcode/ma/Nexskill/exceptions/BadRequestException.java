@@ -1,0 +1,8 @@
+package youcode.ma.Nexskill.exceptions;
+
+public class BadRequestException extends RuntimeException {
+
+    public BadRequestException(String message) {
+        super(message);
+    }
+}

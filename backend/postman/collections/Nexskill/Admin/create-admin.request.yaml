@@ -1,0 +1,18 @@
+$kind: http-request
+url: "http://localhost:8080/api/v1/admins"
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: "Bearer {{accessToken}}"
+body:
+  type: json
+  content: |-
+    {
+      "nom": "Admin",
+      "prenom": "Principal",
+      "email": "admin2@gmail.com",
+      "password": "admin123"
+    }
+order: 1000
