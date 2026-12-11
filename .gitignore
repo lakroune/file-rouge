@@ -22,8 +22,7 @@ target/
 .DS_Store
 Thumbs.db
 
-.history
-
+.history/
 # Logs and temporary files
 *.log
 *.tmp
