@@ -1,6 +1,4 @@
-![Nexskill logo](logos/nexskill-anime-v4.svg)
-
-# Nexskill
+<p align="center">`r`n  <img src="logos/nexskill-anime-v4.svg" alt="Nexskill logo" width="120">`r`n</p>`r`n`r`n# Nexskill
 
 > Analyse. Évalue. Accompagne.
 
