@@ -1,3 +1,5 @@
+![Nexskill logo](logos/nexskill-anime-v4.svg)
+
 # Nexskill
 
 > Analyse. Évalue. Accompagne.
