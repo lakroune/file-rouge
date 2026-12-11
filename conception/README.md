@@ -1,6 +1,6 @@
 # Conception
 
-Ce dossier contient les éléments de conception du projet SkillCheck AI.
+Ce dossier contient les éléments de conception du projet Nexskill.
 
 ## Contenu
 

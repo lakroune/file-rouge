@@ -1,4 +1,4 @@
-# SkillCheck AI
+# Nexskill
 
 > Analyse. Évalue. Accompagne.
 
@@ -8,7 +8,7 @@ Plateforme intelligente d'évaluation et de suivi des compétences techniques de
 
 Dans les formations en développement informatique, l'évaluation des projets nécessite une analyse du code source, une vérification des fonctionnalités et une validation des compétences acquises. Ces tâches peuvent demander beaucoup de temps aux formateurs.
 
-SkillCheck AI est un projet Fil Rouge visant à faciliter ce processus grâce à l'intelligence artificielle, tout en conservant le formateur comme responsable de la validation finale.
+Nexskill est un projet Fil Rouge visant à faciliter ce processus grâce à l'intelligence artificielle, tout en conservant le formateur comme responsable de la validation finale.
 
 ## Objectifs
 
