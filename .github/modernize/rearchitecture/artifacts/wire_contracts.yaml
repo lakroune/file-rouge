@@ -1,0 +1,81 @@
+contracts:
+  - name: "login"
+    unit: auth-api
+    type: rest
+    stability: frozen
+    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:19"
+    contract:
+      method: "POST"
+      path: "/api/v1/auth/login"
+      request: "JSON object Map<String,String>; fields are not explicitly validated"
+      response: "Map<String,Object>"
+      error: "No application-specific error response declared"
+      auth: "Not declared"
+    target_contract:
+      method: "POST /api/v1/auth/login"
+      notes: "Preserve request path and object response shape; concrete fields are currently unspecified by source."
+    semantic_divergence: []
+  - name: "logout"
+    unit: auth-api
+    type: rest
+    stability: frozen
+    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:25"
+    contract:
+      method: "POST"
+      path: "/api/v1/auth/logout"
+      request: "JSON object Map<String,String>"
+      response: "Empty body (void)"
+      error: "Not declared"
+      auth: "Not declared"
+    target_contract:
+      method: "POST /api/v1/auth/logout"
+      notes: "Preserve empty response signature until an explicit response contract is defined."
+    semantic_divergence: []
+  - name: "refresh-token"
+    unit: auth-api
+    type: rest
+    stability: frozen
+    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:30"
+    contract:
+      method: "POST"
+      path: "/api/v1/auth/refresh-token"
+      request: "JSON object Map<String,String>"
+      response: "Map<String,Object>"
+      error: "Not declared"
+      auth: "Refresh token implied by operation name, not implemented"
+    target_contract:
+      method: "POST /api/v1/auth/refresh-token"
+      notes: "Token semantics remain undefined in the source."
+    semantic_divergence: []
+  - name: "account-recovery-and-email-verification"
+    unit: auth-api
+    type: rest
+    stability: frozen
+    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:36"
+    contract:
+      method: "POST"
+      path: "/api/v1/auth/forgot-password, /reset-password, /verify-email, /resend-verification"
+      request: "JSON object Map<String,String>"
+      response: "Empty body (void)"
+      error: "Not declared"
+      auth: "Not declared"
+    target_contract:
+      method: "POST /api/v1/auth/{forgot-password|reset-password|verify-email|resend-verification}"
+      notes: "Preserve four distinct paths and void return signatures."
+    semantic_divergence: []
+  - name: "validate-token"
+    unit: auth-api
+    type: rest
+    stability: frozen
+    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:56"
+    contract:
+      method: "GET"
+      path: "/api/v1/auth/validate-token"
+      request: "Authorization HTTP header as String"
+      response: "Map<String,Object>"
+      error: "Required-header framework behavior; token result not implemented"
+      auth: "Authorization header required by method signature"
+    target_contract:
+      method: "GET /api/v1/auth/validate-token with Authorization header"
+      notes: "Preserve header requirement and object response shape."
+    semantic_divergence: []

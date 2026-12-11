@@ -1,0 +1,2 @@
+modules: []
+notes: "No file in the scoped auth unit is statically used by two or more analyzed units. Utilisateur is documented in data-model.md as a directly related entity, but AuthController currently has no direct dependency on it."

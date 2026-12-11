@@ -1,0 +1,38 @@
+units:
+  - name: auth-api
+    trigger: route
+    trigger_detail: "REST endpoints under POST/GET /api/v1/auth"
+    source_anchors:
+      - path: backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java
+        line: 14
+    exported_signature:
+      - method: "Map<String,Object> AuthController.login(Map<String,String>)"
+        source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:21"
+        stability: must_preserve
+      - method: "void AuthController.logout(Map<String,String>)"
+        source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:27"
+        stability: must_preserve
+      - method: "Map<String,Object> AuthController.refreshToken(Map<String,String>)"
+        source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:32"
+        stability: must_preserve
+      - method: "void AuthController.forgotPassword(Map<String,String>)"
+        source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:38"
+        stability: must_preserve
+      - method: "void AuthController.resetPassword(Map<String,String>)"
+        source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:43"
+        stability: must_preserve
+      - method: "void AuthController.verifyEmail(Map<String,String>)"
+        source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:48"
+        stability: must_preserve
+      - method: "void AuthController.resendVerification(Map<String,String>)"
+        source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:53"
+        stability: must_preserve
+      - method: "Map<String,Object> AuthController.validateToken(String)"
+        source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:58"
+        stability: must_preserve
+    dynamic_entrypoints:
+      - target: "youcode.ma.SkillCheckAI.controllers.AuthController"
+        mechanism: annotation-scan
+        source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:14"
+    depends_on: []
+    shared_refs: []

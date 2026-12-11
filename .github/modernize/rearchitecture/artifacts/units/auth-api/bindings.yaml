@@ -1,0 +1,27 @@
+unit: auth-api
+bindings:
+  - type: annotation
+    name: "@RestController"
+    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:14"
+    target: "AuthController"
+    must_appear_in_target: true
+    notes: "Registers the class as a Spring MVC REST controller."
+  - type: route-declaration
+    name: "@RequestMapping(/api/v1/auth)"
+    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:15"
+    target: "AuthController"
+    must_appear_in_target: true
+    notes: "Base path for all authentication routes."
+  - type: annotation
+    name: "@Tag(name=Authentification)"
+    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:16"
+    target: "AuthController"
+    must_appear_in_target: true
+    notes: "OpenAPI grouping metadata."
+  - type: route-declaration
+    name: "@PostMapping/@GetMapping authentication routes"
+    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:19"
+    target: "AuthController methods"
+    must_appear_in_target: true
+    notes: "HTTP method and path are part of the external contract."
+runtime_config: []

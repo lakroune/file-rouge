@@ -1,0 +1,21 @@
+unit: auth-api
+side_effects: []
+branches: []
+error_paths:
+  - source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:21"
+    trigger: "Malformed or missing request body"
+    outcome: "Spring MVC request binding/validation error; no controller-level error contract is declared"
+    contract: "Framework default HTTP 400 behavior is implied; application-specific error shape is not defined"
+    must_preserve: true
+  - source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:59"
+    trigger: "Missing Authorization header"
+    outcome: "Spring MVC required-header handling"
+    contract: "Framework default missing-header response; application-specific token validation response is not implemented"
+    must_preserve: true
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:17"
+    scope: "No transaction is opened by the controller or its currently empty methods"
+    isolation: "not specified"
+    must_preserve: true

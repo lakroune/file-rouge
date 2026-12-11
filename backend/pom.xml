@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>youcode.ma</groupId>
-	<artifactId>SkillCheckAI</artifactId>
+	<artifactId>Nexskill</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>war</packaging>
 	<name/>
