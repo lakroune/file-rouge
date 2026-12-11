@@ -1,4 +1,4 @@
-package youcode.ma.SkillCheckAI.controllers;
+package youcode.ma.Nexskill.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -10,9 +10,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import youcode.ma.SkillCheckAI.dto.requests.CahierDesChargesRequest;
-import youcode.ma.SkillCheckAI.dto.responses.CahierDesChargesResponse;
-import youcode.ma.SkillCheckAI.services.CahierDesChargesService;
+import youcode.ma.Nexskill.dto.requests.CahierDesChargesRequest;
+import youcode.ma.Nexskill.dto.responses.CahierDesChargesResponse;
+import youcode.ma.Nexskill.services.CahierDesChargesService;
 
 @RestController
 @RequestMapping("/api/cahiers-des-charges")

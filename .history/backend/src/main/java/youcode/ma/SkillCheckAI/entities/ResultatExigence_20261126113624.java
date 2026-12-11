@@ -1,4 +1,4 @@
-package youcode.ma.SkillCheckAI.entities;
+package youcode.ma.Nexskill.entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -10,7 +10,7 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import youcode.ma.SkillCheckAI.enums.StatutExigence;
+import youcode.ma.Nexskill.enums.StatutExigence;
 
 @Entity
 @Table(name = "resultats_exigences")

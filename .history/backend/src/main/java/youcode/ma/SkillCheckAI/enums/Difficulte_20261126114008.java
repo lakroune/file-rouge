@@ -1,4 +1,4 @@
-package youcode.ma.SkillCheckAI.enums;
+package youcode.ma.Nexskill.enums;
 
 public enum Difficulte {
     FACILE,

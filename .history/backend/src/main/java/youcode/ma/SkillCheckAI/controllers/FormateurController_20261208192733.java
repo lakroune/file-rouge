@@ -1,4 +1,4 @@
-package youcode.ma.SkillCheckAI.controllers;
+package youcode.ma.Nexskill.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -16,10 +16,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import youcode.ma.SkillCheckAI.dto.requests.FormateurRequest;
-import youcode.ma.SkillCheckAI.dto.responses.ApprenantResponse;
-import youcode.ma.SkillCheckAI.dto.responses.FormateurResponse;
-import youcode.ma.SkillCheckAI.dto.responses.PromotionResponse;
+import youcode.ma.Nexskill.dto.requests.FormateurRequest;
+import youcode.ma.Nexskill.dto.responses.ApprenantResponse;
+import youcode.ma.Nexskill.dto.responses.FormateurResponse;
+import youcode.ma.Nexskill.dto.responses.PromotionResponse;
 
 import java.util.List;
 import java.util.Map;
@@ -30,7 +30,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class FormateurController {
 
-    private final youcode.ma.SkillCheckAI.services.FormateurService formateurService;
+    private final youcode.ma.Nexskill.services.FormateurService formateurService;
 
     @PostMapping("/formateurs")
     @Operation(summary = "Créer un formateur")

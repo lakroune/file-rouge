@@ -1,4 +1,4 @@
-package youcode.ma.SkillCheckAI.entities;
+package youcode.ma.Nexskill.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -15,7 +15,7 @@ import jakarta.persistence.OneToOne;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import youcode.ma.SkillCheckAI.enums.Difficulte;
+import youcode.ma.Nexskill.enums.Difficulte;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

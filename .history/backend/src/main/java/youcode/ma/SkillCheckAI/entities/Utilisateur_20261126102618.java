@@ -1,4 +1,4 @@
-package youcode.ma.SkillCheckAI.entities;
+package youcode.ma.Nexskill.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

@@ -1,4 +1,4 @@
-package youcode.ma.SkillCheckAI.controllers;
+package youcode.ma.Nexskill.controllers;
 
 import java.util.List;
 
@@ -8,9 +8,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import youcode.ma.SkillCheckAI.dto.responses.ApprenantResponse;
-import youcode.ma.SkillCheckAI.mappers.ApprenantMapper;
-import youcode.ma.SkillCheckAI.services.ApprenantService;
+import youcode.ma.Nexskill.dto.responses.ApprenantResponse;
+import youcode.ma.Nexskill.mappers.ApprenantMapper;
+import youcode.ma.Nexskill.services.ApprenantService;
 
 @RestController
 @RequestMapping("/api/apprenants")

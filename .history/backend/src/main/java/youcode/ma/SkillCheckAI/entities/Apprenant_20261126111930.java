@@ -1,4 +1,4 @@
-package youcode.ma.SkillCheckAI.entities;
+package youcode.ma.Nexskill.entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -8,7 +8,7 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import youcode.ma.SkillCheckAI.enums.Niveau;
+import youcode.ma.Nexskill.enums.Niveau;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.OneToMany;

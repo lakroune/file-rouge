@@ -6,10 +6,10 @@ Backend Spring Boot/Maven, packaged as a WAR. No frontend module is present unde
 
 ## Entry points and configuration
 
-- `backend/src/main/java/youcode/ma/SkillCheckAI/SkillCheckAiApplication.java:7` — Spring Boot application entry point.
-- `backend/src/main/java/youcode/ma/SkillCheckAI/ServletInitializer.java` — servlet-container/WAR bootstrap.
+- `backend/src/main/java/youcode/ma/Nexskill/NexskillApplication.java:7` — Spring Boot application entry point.
+- `backend/src/main/java/youcode/ma/Nexskill/ServletInitializer.java` — servlet-container/WAR bootstrap.
 - `backend/src/main/resources/application.properties` — datasource, server port and Spring AI configuration.
-- `backend/src/main/java/youcode/ma/SkillCheckAI/security/SecurityConfig.java:9` — HTTP security filter chain.
+- `backend/src/main/java/youcode/ma/Nexskill/security/SecurityConfig.java:9` — HTTP security filter chain.
 
 ## Layers
 

@@ -1,4 +1,4 @@
-Formateur 1 ───── 0..* Projetpackage youcode.ma.SkillCheckAI.entities;
+Formateur 1 ───── 0..* Projetpackage youcode.ma.Nexskill.entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.PrimaryKeyJoinColumn;

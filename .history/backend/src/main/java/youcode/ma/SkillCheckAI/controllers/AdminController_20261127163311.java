@@ -1,4 +1,4 @@
-package youcode.ma.SkillCheckAI.controllers;
+package youcode.ma.Nexskill.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -10,9 +10,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import youcode.ma.SkillCheckAI.dto.requests.AdminRequest;
-import youcode.ma.SkillCheckAI.dto.responses.AdminResponse;
-import youcode.ma.SkillCheckAI.services.AdminService;
+import youcode.ma.Nexskill.dto.requests.AdminRequest;
+import youcode.ma.Nexskill.dto.responses.AdminResponse;
+import youcode.ma.Nexskill.services.AdminService;
 
 @RestController
 @RequestMapping("/api/admins")

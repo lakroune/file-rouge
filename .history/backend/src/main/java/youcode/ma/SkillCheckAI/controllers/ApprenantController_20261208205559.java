@@ -1,4 +1,4 @@
-package youcode.ma.SkillCheckAI.controllers;
+package youcode.ma.Nexskill.controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -16,11 +16,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import youcode.ma.SkillCheckAI.dto.requests.ApprenantRequest;
-import youcode.ma.SkillCheckAI.dto.responses.ApprenantResponse;
-import youcode.ma.SkillCheckAI.dto.responses.PromotionResponse;
-import youcode.ma.SkillCheckAI.enums.Niveau;
-import youcode.ma.SkillCheckAI.services.ApprenantService;
+import youcode.ma.Nexskill.dto.requests.ApprenantRequest;
+import youcode.ma.Nexskill.dto.responses.ApprenantResponse;
+import youcode.ma.Nexskill.dto.responses.PromotionResponse;
+import youcode.ma.Nexskill.enums.Niveau;
+import youcode.ma.Nexskill.services.ApprenantService;
 
 import java.util.Map;
 

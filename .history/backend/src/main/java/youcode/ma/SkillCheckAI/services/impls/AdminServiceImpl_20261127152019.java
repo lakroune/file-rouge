@@ -1,13 +1,13 @@
-package youcode.ma.SkillCheckAI.services.impls;
+package youcode.ma.Nexskill.services.impls;
 
 import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
-import youcode.ma.SkillCheckAI.dto.requests.AdminRequest;
-import youcode.ma.SkillCheckAI.dto.responses.AdminResponse;
-import youcode.ma.SkillCheckAI.entities.Admin;
-import youcode.ma.SkillCheckAI.mappers.AdminMapper;
-import youcode.ma.SkillCheckAI.repositories.AdminRepository;
-import youcode.ma.SkillCheckAI.services.AdminService;
+import youcode.ma.Nexskill.dto.requests.AdminRequest;
+import youcode.ma.Nexskill.dto.responses.AdminResponse;
+import youcode.ma.Nexskill.entities.Admin;
+import youcode.ma.Nexskill.mappers.AdminMapper;
+import youcode.ma.Nexskill.repositories.AdminRepository;
+import youcode.ma.Nexskill.services.AdminService;
 
 @Service
 @RequiredArgsConstructor

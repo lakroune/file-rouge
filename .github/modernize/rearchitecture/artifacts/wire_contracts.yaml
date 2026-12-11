@@ -3,7 +3,7 @@ contracts:
     unit: auth-api
     type: rest
     stability: frozen
-    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:19"
+    source_loc: "backend/src/main/java/youcode/ma/Nexskill/controllers/AuthController.java:19"
     contract:
       method: "POST"
       path: "/api/v1/auth/login"
@@ -19,7 +19,7 @@ contracts:
     unit: auth-api
     type: rest
     stability: frozen
-    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:25"
+    source_loc: "backend/src/main/java/youcode/ma/Nexskill/controllers/AuthController.java:25"
     contract:
       method: "POST"
       path: "/api/v1/auth/logout"
@@ -35,7 +35,7 @@ contracts:
     unit: auth-api
     type: rest
     stability: frozen
-    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:30"
+    source_loc: "backend/src/main/java/youcode/ma/Nexskill/controllers/AuthController.java:30"
     contract:
       method: "POST"
       path: "/api/v1/auth/refresh-token"
@@ -51,7 +51,7 @@ contracts:
     unit: auth-api
     type: rest
     stability: frozen
-    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:36"
+    source_loc: "backend/src/main/java/youcode/ma/Nexskill/controllers/AuthController.java:36"
     contract:
       method: "POST"
       path: "/api/v1/auth/forgot-password, /reset-password, /verify-email, /resend-verification"
@@ -67,7 +67,7 @@ contracts:
     unit: auth-api
     type: rest
     stability: frozen
-    source_loc: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:56"
+    source_loc: "backend/src/main/java/youcode/ma/Nexskill/controllers/AuthController.java:56"
     contract:
       method: "GET"
       path: "/api/v1/auth/validate-token"

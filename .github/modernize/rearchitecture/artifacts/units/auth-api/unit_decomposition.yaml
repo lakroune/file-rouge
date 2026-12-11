@@ -1,15 +1,15 @@
 unit: auth-api
 commit: false
 candidate_splits:
-  - id: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:19-34"
+  - id: "backend/src/main/java/youcode/ma/Nexskill/controllers/AuthController.java:19-34"
     drivers: [lifecycle_split]
     rationale: "Login, logout and refresh-token operations form an access-token lifecycle distinct from account recovery and email verification operations."
     source_slice:
-      file: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java"
+      file: "backend/src/main/java/youcode/ma/Nexskill/controllers/AuthController.java"
       lines: [19, 34]
-  - id: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java:36-54"
+  - id: "backend/src/main/java/youcode/ma/Nexskill/controllers/AuthController.java:36-54"
     drivers: [concern_split]
     rationale: "Password recovery and email verification are account-recovery workflows with different token and notification semantics from login and token validation."
     source_slice:
-      file: "backend/src/main/java/youcode/ma/SkillCheckAI/controllers/AuthController.java"
+      file: "backend/src/main/java/youcode/ma/Nexskill/controllers/AuthController.java"
       lines: [36, 54]

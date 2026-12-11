@@ -1,4 +1,4 @@
-package youcode.ma.SkillCheckAI.security;
+package youcode.ma.Nexskill.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
