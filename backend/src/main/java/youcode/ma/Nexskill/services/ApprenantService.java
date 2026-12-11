@@ -32,4 +32,6 @@ public interface ApprenantService {
     Map<String, Object> dashboard(Long id);
 
     Map<String, Object> statistics(Long id);
+
+    Map<String, Object> progression(Long id);
 }

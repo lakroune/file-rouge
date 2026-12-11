@@ -21,6 +21,7 @@ import youcode.ma.Nexskill.repositories.ApprenantRepository;
 import youcode.ma.Nexskill.repositories.PromotionRepository;
 import youcode.ma.Nexskill.repositories.UtilisateurRepository;
 import youcode.ma.Nexskill.enums.Niveau;
+import youcode.ma.Nexskill.enums.StatutLivrable;
 import youcode.ma.Nexskill.services.ApprenantService;
 
 import java.util.LinkedHashMap;
@@ -297,6 +298,39 @@ public class ApprenantServiceImpl implements ApprenantService {
                 : apprenant.getPromotion().getProjets().size());
         statistics.put("nombreLivrables", apprenant.getLivrables().size());
         return statistics;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Map<String, Object> progression(Long id) {
+        Apprenant apprenant = apprenantRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Apprenant introuvable avec l'identifiant : " + id
+                ));
+
+        int totalLivrables = apprenant.getLivrables().size();
+        int livrablesAnalyses = (int) apprenant.getLivrables().stream()
+                .filter(livrable -> livrable.getStatut() == StatutLivrable.ANALYSE)
+                .count();
+        double tauxProgression = totalLivrables == 0
+                ? 0D
+                : Math.round((livrablesAnalyses * 100D / totalLivrables) * 100D) / 100D;
+
+        Map<String, Object> progression = new LinkedHashMap<>();
+        progression.put("apprenantId", apprenant.getId());
+        progression.put("totalLivrables", totalLivrables);
+        progression.put("livrablesSoumis", countByStatus(apprenant, StatutLivrable.SOUMIS));
+        progression.put("livrablesEnAnalyse", countByStatus(apprenant, StatutLivrable.EN_ANALYSE));
+        progression.put("livrablesAnalyses", livrablesAnalyses);
+        progression.put("livrablesEnEchec", countByStatus(apprenant, StatutLivrable.ECHEC));
+        progression.put("tauxProgression", tauxProgression);
+        return progression;
+    }
+
+    private long countByStatus(Apprenant apprenant, StatutLivrable statut) {
+        return apprenant.getLivrables().stream()
+                .filter(livrable -> livrable.getStatut() == statut)
+                .count();
     }
 
     private boolean hasText(String value) {
